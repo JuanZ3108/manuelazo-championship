@@ -135,13 +135,8 @@ summary{cursor:pointer;color:var(--mu);font-size:14px;margin:2px 0 6px}.jr{displ
 #pod.dim .cols{opacity:.03;filter:blur(7px);pointer-events:none}
 
 /* Texturas metálicas inspiradas en las referencias */
-/* ORO: lámina de pan de oro arrugado y vetas doradas luminosas */
 .m0{--tx:linear-gradient(125deg,#fff0 18%,#fff8b866 36%,#fff0 52%,#ffd23f44 74%,#fff0 92%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.016 .024' numOctaves='5' seed='14' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.3 0.3 0.3 0 0 0.3 0.3 0.3 0 0 0.3 0.3 0.3 0 0 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.38 0.72 0.98 0.65 1.0'/%3E%3CfeFuncG type='table' tableValues='0.24 0.50 0.80 0.45 0.90'/%3E%3CfeFuncB type='table' tableValues='0.02 0.06 0.14 0.04 0.32'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E") center/cover}
-
-/* PLATA: metal plateado líquido con ondas y reflejos cromados */
 .m1{--tx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='turbulence' baseFrequency='.011 .016' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.14 0.88 0.28 0.98 0.42 0.95 0.22'/%3E%3CfeFuncG type='table' tableValues='0.16 0.90 0.30 0.99 0.45 0.96 0.25'/%3E%3CfeFuncB type='table' tableValues='0.20 0.94 0.35 1.00 0.50 0.99 0.30'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23s)'/%3E%3C/svg%3E") center/cover}
-
-/* BRONCE: espiral radial con surcos concéntricos cepillados */
 .m2{--tx:repeating-conic-gradient(from 15deg at 50% 42%,#fff2 0 .8deg,#0000 .8deg 1.8deg,#0003 1.8deg 2.6deg),repeating-radial-gradient(circle at 50% 42%,#fff2 0 1.5px,#0000 1.5px 4px,#0002 4px 5.5px),radial-gradient(circle at 50% 42%,#ffd3b0 0,#d98a58 26%,#9a562c 58%,#592e14 88%,#3b1d0b 100%)}
 
 .fb{background:radial-gradient(circle,#0000 38%,#0008),var(--tx)}
@@ -184,7 +179,6 @@ const CL={"Argentina":"Argentinos Jrs.,Atlético Tucumán,Banfield,Barracas Cent
 "Resto del mundo":"AEK Atenas,Olympiacos,Panathinaikos,PAOK,Dinamo Zagreb,Shakhtar Donetsk,Dynamo Kyiv,Ferencváros,Slavia Praha,Sparta Praha,Viktoria Plzeň,Hajduk Split,HJK Helsinki,APOEL,Qarabağ,FC Al Ain",
 "Selecciones":"Francia:85,Alemania:84,Inglaterra:84,España:84,Portugal:83,Argentina:83,Países Bajos:83,Italia:82,Croacia:79,Marruecos:79,Dinamarca:78,Noruega:77,Polonia:77,Ucrania:77,Estados Unidos:77,Suecia:77,Rep. Checa:76,Escocia:76,Ghana:76,México:76,Rep. de Irlanda:74,Hungría:74,Gales:73,Rumanía:72,Islandia:71,Finlandia:71,Irlanda del Norte:70,Nueva Zelanda:69,Catar:67"};
 const META={"Argentina":["Liga Profesional","Argentina",3],"Premier League":["Premier League","Inglaterra",3.5],"LaLiga":["LaLiga EA Sports","España",3.5],"Serie A":["Serie A Enilive","Italia",3.5],"Bundesliga":["Bundesliga","Alemania",3],"Ligue 1":["Ligue 1","Francia",3],"Eredivisie":["Eredivisie","Países Bajos",3],"Liga Portugal":["Liga Portugal","Portugal",3],"Süper Lig":["Süper Lig","Turquía",3],"Arabia Saudita":["Liga Profesional Saudí","Arabia Saudita",3],"Escocia":["Premiership","Escocia",2.5],"MLS":["MLS","EE. UU. / Canadá",3],"Bélgica":["Pro League","Bélgica",2.5],"Dinamarca":["Superliga","Dinamarca",2.5],"Suecia":["Allsvenskan","Suecia",2.5],"Noruega":["Eliteserien","Noruega",2.5],"Suiza":["Super League","Suiza",2.5],"Austria":["Bundesliga austríaca","Austria",2.5],"Polonia":["Ekstraklasa","Polonia",2.5],"Sudamérica":["CONMEBOL","Sudamérica",3],"Resto del mundo":["Resto del mundo","Europa y otros",3],"Selecciones":["Selección nacional","Internacional",3]};
-// Estrellas: 5★ (7 clubes) y 4,5★ de Atlético, Man. United, Dortmund y Chelsea verificados; el resto son estimaciones. Selecciones: calculadas del overall de tu listado.
 const OV={};[[5,"Real Madrid,Manchester City,FC Bayern München,FC Barcelona,Arsenal,Liverpool,Bayer Leverkusen"],[4.5,"Chelsea,Manchester United,Borussia Dortmund,Atlético de Madrid,Inter,Paris SG,Tottenham,Newcastle Utd,Aston Villa,Juventus,Milan,Napoli,Atalanta,RB Leipzig,Sporting CP,SL Benfica,Athletic Club,Real Sociedad"],[4,"Roma,Lazio,Fiorentina,Bologna,Brighton,West Ham,Crystal Palace,Villarreal CF,Real Betis,Sevilla FC,Valencia CF,Eintracht Frankfurt,VfB Stuttgart,SC Freiburg,AS Monaco,Olympique Marseille,Olympique Lyon,Ajax,PSV,Feyenoord,Galatasaray,Fenerbahçe,FC Porto,SC Braga,Al Hilal,Al Nassr,Al Ittihad,Flamengo,Palmeiras,Boca Juniors,River Plate"],[3.5,"Lille,OGC Nice,RC Lens,Stade Rennais,Stade Brestois,VfL Wolfsburg,B. M'gladbach,TSG Hoffenheim,Union Berlin,1. FSV Mainz 05,FC Augsburg,AZ,FC Twente,Beşiktaş,Trabzonspor,Başakşehir,Al Ahli,Celtic,Rangers,Inter Miami,LAFC,LA Galaxy,Racing Club,Independiente,San Lorenzo,Estudiantes,Vélez Sarsfield,Talleres,Club Brugge,Anderlecht,Young Boys,RB Salzburg,Fluminense,Corinthians,São Paulo,Santos,Grêmio,Internacional,Atlético Mineiro,Athletico-PR,Peñarol,Olympiacos,Shakhtar Donetsk,Dinamo Zagreb,Dynamo Kyiv,Slavia Praha"],[3,"Norwich,Watford,Cádiz CF,Elche CF,Granada CF,Levante UD,Salernitana,Sampdoria,Spezia,Venezia"]].forEach(([v,l])=>l.split(',').forEach(n=>OV[n]=v));
 const byOvr=o=>o>=83?5:o>=80?4.5:o>=77?4:o>=74?3.5:o>=71?3:o>=68?2.5:2;
 const CLUBS=[];Object.entries(CL).forEach(([k,v])=>v.split(',').forEach(x=>{const[n,o]=x.split(':');CLUBS.push({n,k,s:o?byOvr(+o):(OV[n]??META[k][2])})}));
@@ -219,7 +213,7 @@ else{G('A',[0,2,4,6].filter(i=>i<n).map(i=>sd[i]));G('B',[1,3,5].map(i=>sd[i]));
 T('F','Final','w:SF1','w:SF2',1);T('T3','Tercer puesto','l:SF1','l:SF2',1)}
 S.g=g;S.lg=lg;S.ko=t;S.shown=false;S.phr=[0,0,0].map(()=>Math.random()*997|0)}
 function st(id){const m=S.g.find(x=>x.id==id).m,r={};m.forEach(i=>r[i]={i,pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0});
-S.lg.filter(x=>x.g==id&&x.d).forEach(x=>{const h=r[x.h],a=r[x.a];h.pj++;a.pj++;h.gf+=x.x;h.gc+=x.y;a.gf+=x.y;a.gc+=x.x;if(x.x>x.y){h.g++;h.pts+=3;a.p++}else if(x.x<x.y){a.g++;a.pts+=3;h.p++}else{h.e++;a.e++;h.pts++;a.pts++}});
+S.lg.filter(x=>x.g==id&&x.d).forEach(x=>{const h=r[x.h],a=r[x.a];h.pj++;a.pj++;h.gf+=x.x;h.gc+=x.y;a.gf+=x.y;a.gc+=x.x;if(x.x>x.y){h.g++;h.pts+=3;a.p++}else if(x.x<x.y){a.g++;a.pts+=3;h.p++}else{h.e++;h.pts++;a.e++;a.pts++}});
 return Object.values(r).map(o=>({...o,dg:o.gf-o.gc})).sort((a,b)=>b.pts-a.pts||b.dg-a.dg||b.gf-a.gf||a.i-b.i)}
 const gdone=id=>S.lg.filter(x=>x.g==id).every(x=>x.d);
 const agg=t=>{let A=0,B=0;t.L.forEach(l=>{if(l.h==t.a){A+=l.x;B+=l.y}else{A+=l.y;B+=l.x}});return[A,B]};
@@ -283,8 +277,23 @@ function hero(){const h=$('hero');if(!h)return;while(h.children.length>S.n)h.las
 for(let i=0;i<S.n;i++){let e=h.children[i];if(!e){e=document.createElement('div');e.className='hc';e.style.setProperty('--i',i);e.style.setProperty('--k',COL[i]);e.innerHTML='<div class="hi"></div>';h.append(e)}
 const t=`${crest(i,86)}<b>${esc(nm(i))}</b><small>${esc(clubTxt(i))}</small>`;if(e._h!==t){e._h=t;e.title=clubFull(i);e.firstChild.innerHTML=t}}}
 // ---------- Podio épico ----------
-let TM=[];
-function clr(){TM.forEach(clearTimeout);TM=[];document.querySelectorAll('.cf,.lt,.fl,.sc').forEach(e=>e.remove())}
+let TM=[],curAud=null;
+const AUDIOS={
+  "desde los doce pasos no le tiembla el pulso":"audios/desde los doce pasos no le tiembla el pulso.mp3",
+  "empato mas de lo que cualquiera quisiera":"audios/empato mas de lo que cualquiera quisiera.mp3",
+  "sin lujos sin sobras con lo justo y necesario":"audios/sin lujos sin sobras con lo justo y necesario.mp3",
+  "todavia se comenta esa goleada historica":"audios/Todavia se comenta esa goleada historica.mp3",
+  "una lluvia de goles de principio a fin":"audios/Una lluvia de goles de principio a fin.mp3"
+};
+const normAud=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();
+function playAud(txt){
+  if(curAud){curAud.pause();curAud=null}
+  const key=normAud(txt),src=AUDIOS[key]||Object.entries(AUDIOS).find(([k])=>key.includes(k)||k.includes(key))?.[1];
+  if(!src)return;
+  curAud=new Audio(encodeURI(src));
+  curAud.play().catch(()=>{});
+}
+function clr(){if(curAud){curAud.pause();curAud=null}TM.forEach(clearTimeout);TM=[];document.querySelectorAll('.cf,.lt,.fl,.sc').forEach(e=>e.remove())}
 function cl(){clr();$('ov').style.display='none'}
 function burst(ov){const Y=['#fff3a0','#ffe66d','#ffd23f','#ffc300','#ffb800','#f4a300','#ffec99','#e6b422','#fff7c2'];
 for(let n=0;n<110;n++){const c=document.createElement('i'),w=6+Math.random()*7;c.className='cf';
@@ -317,7 +326,7 @@ const c=ov.lastElementChild;$('pod').classList.add('dim');
 c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
 c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
 if(top)document.querySelector('.lt').classList.add('lit');
-at(en,()=>{c.classList.add('rv');c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});
+at(en,()=>{c.classList.add('rv');c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});playAud(phr(k,i));
 if(top){ov.insertAdjacentHTML('beforeend','<div class="fl"></div>');burst(ov)}})});
 at(t+en+hold,()=>{const c=document.querySelector(`.sc[data-k="${k}"]`),col=document.querySelector(`.col[data-k="${k}"]`);col.classList.add('in');$('pod').classList.remove('dim');
 c.getAnimations().forEach(x=>x.cancel());
