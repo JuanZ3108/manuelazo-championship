@@ -328,12 +328,23 @@ const AUDIOS={
   "venia de meter una goleada de escandalo pero la final fue una historia completamente distinta":"audios/Venía de meter una goleada de escándalo, pero la final fue una historia completamente distinta..mp3"
 };
 const normAud=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();
-function playAud(txt){
+function playAud(txt,onDur){
   if(curAud){curAud.pause();curAud=null}
   const key=normAud(txt),src=AUDIOS[key]||Object.entries(AUDIOS).find(([k])=>key.includes(k)||k.includes(key))?.[1];
   if(!src)return;
-  curAud=new Audio(encodeURI(src));
-  curAud.play().catch(()=>{});
+  const a=new Audio(encodeURI(src));
+  curAud=a;
+  if(onDur){
+    a.addEventListener('loadedmetadata',()=>{
+      if(isFinite(a.duration)&&a.duration>0)onDur(a.duration*1000+700);
+    },{once:true});
+  }
+  a.play().catch(()=>{});
+}
+function calcHold(txt,top){
+  const len=String(txt||'').trim().length;
+  const base=top?5200:4200;
+  return Math.max(base,2200+len*75);
 }
 function clr(){if(curAud){curAud.pause();curAud=null}TM.forEach(clearTimeout);TM=[];document.querySelectorAll('.cf,.lt,.fl,.sc').forEach(e=>e.remove())}
 function cl(){clr();$('ov').style.display='none'}
@@ -354,24 +365,55 @@ const PX=[[["all","Pleno absoluto de victorias. Una aplanadora, de principio a f
 function phrObj(k,i){const s=pst(i),sub=x=>String(x||'').replace(/\{(\w+)\}/g,(_,w)=>s[w]),m=PX[k].filter(([c])=>CND[c.replace('!','')](s)),h=m.filter(([c])=>c[0]=='!');if(m.length){const a=h.length?h:m,it=a[S.phr[k]%a.length];return{txt:sub(it[1]),note:it[2]?sub(it[2]):''}}const l=PH[k];return{txt:sub(l[S.phr[k]%l.length]),note:''}}
 const phr=(k,i)=>phrObj(k,i).txt;
 const phrHtml=(k,i)=>{const o=phrObj(k,i);return`“${esc(o.txt)}”${o.note?`<span class="stnote">“${esc(o.note)}”</span>`:''}`};
-function showPod(){const r=pod();if(!r)return;clr();const z=innerWidth<=520?.8:Math.max(.85,Math.min(1.3,innerHeight/800)),H=[210,155,112].map(h=>h*z|0),PC=['#ffd23f','#dfe6ee','#e0883a'],LB=['Campeón','Subcampeón','Tercer lugar'],MD=['🥇','🥈','🥉'],FR=['0 -110vh','110vw 0','-110vw 0'],DR=['0 40px','-4vw 0','4vw 0'],ord=r.length==2?[1,0]:[1,0,2],ov=$('ov'),at=(ms,f)=>TM.push(setTimeout(f,ms));
+function showPod(){const r=pod();if(!r)return;clr();const z=innerWidth<=520?.8:Math.max(.85,Math.min(1.3,innerHeight/800)),H=[210,155,112].map(h=>h*z|0),PC=['#ffd23f','#dfe6ee','#e0883a'],LB=['Campeón','Subcampeón','Tercer lugar'],MD=['🥇','🥈','🥉'],FR=['0 -110vh','110vw 0','-110vw 0'],DR=['0 40px','-4vw 0','4vw 0'],ord=r.length==2?[1,0]:[1,0,2],ov=$('ov'),at=(ms,f)=>{const id=setTimeout(f,ms);TM.push(id);return id};
 ov.style.setProperty('--z',z);$('pod').classList.remove('dim');
 $('pod').innerHTML=`<div style="text-align:center;margin-bottom:22px"><h2>PODIO</h2></div><div class="cols">${ord.map(k=>{const i=r[k];return`<div class="col${k?'':' g'} m${k}" data-k="${k}" style="--k:${PC[k]}">${k?'':`<div class="tr">${tro('c')}</div>`}<p class="ph">${phrHtml(k,i)}</p><div class="cw">${crest(i,(k?96:124)*z|0)}<span class="md">${MD[k]}</span></div><small class="lb">${LB[k]}</small><h3>${esc(nm(i))}</h3><small>${esc(clubFull(i))}</small><div class="bar" style="height:${H[k]}px;font-size:${H[k]*.82|0}px">${k+1}</div></div>`}).join('')}</div>`;
 ov.insertAdjacentHTML('beforeend',`<div class="lt"><i class="bm l"></i><i class="bm r"></i>${['l','r'].map(x=>`<div class="ls ${x}">${Array.from({length:14},(_,n)=>`<i style="--n:${n}"></i>`).join('')}</div>`).join('')}</div>`);
 ov.style.display='flex';
 let t=500;
-[2,1,0].filter(k=>k<r.length).forEach(k=>{const i=r[k],g=gp(i),top=!k,en=top?1700:1500,hold=top?5000:3800;
-at(t,()=>{ov.insertAdjacentHTML('beforeend',`<div class="sc m${k}${top?' top':''}" data-k="${k}" style="--k:${PC[k]};--c1:${g.c1};--c2:${g.c2}"><div class="fp"><div class="ff">${top?`<div class="tr">${tro('s')}</div>`:''}<small class="lb">${LB[k]}</small><div class="cw">${crest(i,(top?190:160)*z|0)}<span class="md">${MD[k]}</span></div><h3>${esc(nm(i))}</h3><small>${esc(clubFull(i))}</small><p class="ph">${phrHtml(k,i)}</p></div><div class="fb"><span class="mdb">${MD[k]}</span><small class="lb">${LB[k]}</small></div></div></div>`);
-const c=ov.lastElementChild;$('pod').classList.add('dim');
-c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
-c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
-if(top)document.querySelector('.lt').classList.add('lit');
-at(en,()=>{c.classList.add('rv');c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});playAud(phr(k,i));
-if(top){ov.insertAdjacentHTML('beforeend','<div class="fl"></div>');burst(ov)}})});
-at(t+en+hold,()=>{const c=document.querySelector(`.sc[data-k="${k}"]`),col=document.querySelector(`.col[data-k="${k}"]`);col.classList.add('in');$('pod').classList.remove('dim');
-c.getAnimations().forEach(x=>x.cancel());
-const a=c.getBoundingClientRect(),b=col.querySelector('.cw').getBoundingClientRect();
-c.animate([{translate:DR[k],scale:1.04,opacity:1},{translate:`${b.left+b.width/2-a.left-a.width/2}px ${b.top+b.height/2-a.top-a.height/2}px`,scale:.2,opacity:0}],{duration:800,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).onfinish=()=>c.remove()});
-t+=en+hold+800})}
+const steps=[2,1,0].filter(k=>k<r.length).map(k=>{
+  const i=r[k],txt=phr(k,i),top=!k,en=top?1700:1500,hold=calcHold(txt,top);
+  return{k,i,txt,top,en,hold};
+});
+steps.forEach((st,idx)=>{
+  const{k,i,txt,top,en}=st;
+  let hold=st.hold,flyTimer=null;
+  const scheduleFly=delay=>{
+    if(flyTimer)clearTimeout(flyTimer);
+    flyTimer=at(delay,()=>{
+      const c=document.querySelector(`.sc[data-k="${k}"]`),col=document.querySelector(`.col[data-k="${k}"]`);
+      if(!c||!col)return;
+      col.classList.add('in');$('pod').classList.remove('dim');
+      c.getAnimations().forEach(x=>x.cancel());
+      const a=c.getBoundingClientRect(),b=col.querySelector('.cw').getBoundingClientRect();
+      c.animate([{translate:DR[k],scale:1.04,opacity:1},{translate:`${b.left+b.width/2-a.left-a.width/2}px ${b.top+b.height/2-a.top-a.height/2}px`,scale:.2,opacity:0}],{duration:800,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).onfinish=()=>c.remove();
+    });
+  };
+  at(t,()=>{
+    const g=gp(i);
+    ov.insertAdjacentHTML('beforeend',`<div class="sc m${k}${top?' top':''}" data-k="${k}" style="--k:${PC[k]};--c1:${g.c1};--c2:${g.c2}"><div class="fp"><div class="ff">${top?`<div class="tr">${tro('s')}</div>`:''}<small class="lb">${LB[k]}</small><div class="cw">${crest(i,(top?190:160)*z|0)}<span class="md">${MD[k]}</span></div><h3>${esc(nm(i))}</h3><small>${esc(clubFull(i))}</small><p class="ph">${phrHtml(k,i)}</p></div><div class="fb"><span class="mdb">${MD[k]}</span><small class="lb">${LB[k]}</small></div></div></div>`);
+    const c=ov.lastElementChild;$('pod').classList.add('dim');
+    c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
+    c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
+    if(top)document.querySelector('.lt').classList.add('lit');
+    at(en,()=>{
+      c.classList.add('rv');
+      c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});
+      playAud(txt,audMs=>{
+        if(audMs>hold){
+          const extra=audMs-hold;
+          hold=audMs;
+          c.getAnimations().forEach(x=>x.cancel());
+          c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
+          c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
+          scheduleFly(hold);
+        }
+      });
+      if(top){ov.insertAdjacentHTML('beforeend','<div class="fl"></div>');burst(ov)}
+    });
+    scheduleFly(hold);
+  });
+  t+=en+hold+900;
+});}
 setup();view();
 </script></body></html>
