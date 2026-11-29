@@ -25,6 +25,10 @@ body.light .box>h2{text-shadow:none}
 button{font:700 15px 'Barlow Semi Condensed',sans-serif;color:var(--fg);background:none;border:1.5px solid var(--btnb);border-radius:2px 10px 2px 10px;padding:6px 13px;cursor:pointer}
 button:hover{border-color:#2dffb0;color:#2dffb0}
 body.light button:hover{border-color:#057a50;color:#057a50}
+.tbtn{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:8px;position:relative}
+.tbtn svg{width:20px;height:20px;display:block}
+.tbtn.is-auto::after{content:"";position:absolute;bottom:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#2dffb0}
+body.light .tbtn.is-auto::after{background:#057a50}
 .on{color:#0a1b18!important;background:#2dffb0;border-color:#2dffb0!important;box-shadow:0 0 14px #2dffb0}
 body.light .on{color:#ffffff!important;background:#057a50;border-color:#057a50!important;box-shadow:0 4px 12px -3px #057a5088}
 .hot{border-color:#ff2bd6;color:#ff2bd6;box-shadow:0 0 10px -2px #ff2bd6}
@@ -167,7 +171,7 @@ body.light .sc h3{text-shadow:none}
 .col>.bar{background:linear-gradient(#0a1b1844,#0a1b1899),var(--tx);text-shadow:0 2px 6px #000d,0 0 22px var(--k)}
 </style></head><body><div class="w">
 <header><div><h1>MANUELAZO <i>CHAMPIONSHIP</i></h1></div>
-<div class="r"><button id="bp" class="hot" onclick="showPod()" style="display:none">🏆 Ver podio</button><button onclick="nuevo()">Nuevo torneo</button></div></header>
+<div class="r"><button id="bp" class="hot" onclick="showPod()" style="display:none">🏆 Ver podio</button><button onclick="nuevo()">Nuevo torneo</button><button id="bt" class="tbtn" onclick="cycleTheme()" title="Tema: Auto"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="halfSun"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="halfMoon"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#halfSun)" fill="#ffd23f" stroke="#ffd23f" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke-linecap="round"/></g><g clip-path="url(#halfMoon)"><path d="M15.5 4.2A7.8 7.8 0 1 0 19.8 16.5 6.4 6.4 0 0 1 15.5 4.2z" fill="#a8e6ff"/></g></svg></button></div></header>
 <div id="hero"></div>
 <section class="box"><h2>Torneo</h2><div id="cfg"></div></section>
 <section class="box" style="--k:#ff2bd6"><h2>Jugadores</h2><div id="pl"></div></section>
@@ -205,9 +209,23 @@ const byOvr=o=>o>=83?5:o>=80?4.5:o>=77?4:o>=74?3.5:o>=71?3:o>=68?2.5:2;
 const CLUBS=[];Object.entries(CL).forEach(([k,v])=>v.split(',').forEach(x=>{const[n,o]=x.split(':');CLUBS.push({n,k,s:o?byOvr(+o):(OV[n]??META[k][2])})}));
 const NM=Object.fromEntries(CLUBS.map(c=>[c.n,c]));
 const stars=s=>'★'.repeat(Math.floor(s))+(s%1?'½':''),sl=s=>(s%1?Math.floor(s)+'½':s)+'★';
-const PH=[["Mamita querida... se lo llevó todo y todavía está pidiendo la revancha.","Señoras y señores, la copa ya tiene dueño. Y créanme, no la piensa soltar.","Hoy el trono tiene nombre y apellido. ¿Mañana? Todo apunta a que también.","Cuando se juega con esta jerarquía, sobran las explicaciones. ¡Qué barbaridad!","Para guardarlo en la memoria del Manuelazo. Este chico acaba de escribir historia."],
-["Casi... muy casi. Ahora a dormir mirando el techo pensando en ese casi.","Plata merecida, sí, pero el oro lo sigue mirando de reojo.","Perder una final duele en el alma, pero al menos cayó de pie y con estilo.","Llegar hasta esta instancia ya es mucho más de lo que la mayoría puede contar.","La revancha se empieza a cocinar desde esta misma noche. Atención con este chico."],
-["El bronce también brilla... bueno, un poquito menos, pero brilla.","Se subió al podio, que en este torneo ya es decir bastante.","A un paso del llanto y a otro de la gloria. Bienvenido al tercer escalón.","Medalla de bronce, pero con mentalidad de quien vino a pelearlo todo.","No es el lugar central de la foto, pero al menos salió sonriendo en la foto."]];
+const PH=[
+  [{t:"Mamita querida... se lo llevó todo y todavía está pidiendo la revancha.",a:"audios/Y todavia esta pidiendo la revancha.mp3"},
+   {t:"Señoras y señores, la copa ya tiene dueño. Y créanme, no la piensa soltar.",a:"audios/Señoras y señores la copa ya tiene dueño.mp3"},
+   {t:"Hoy el trono tiene nombre y apellido. ¿Mañana? Todo apunta a que también.",a:"audios/hoy el trono tiene nombre y apellido.mp3"},
+   {t:"Cuando se juega con esta jerarquía, sobran las explicaciones. ¡Qué barbaridad!",a:"audios/cuando se juega con esta jerarquia.mp3"},
+   {t:"Para guardarlo en la memoria del Manuelazo. Este chico acaba de escribir historia.",a:"audios/que barbaridad, para guardarlo en la memoria del manuelazo.mp3"}],
+  [{t:"Casi... muy casi. Ahora a dormir mirando el techo pensando en ese casi.",a:"audios/Casi... muy casi. Ahora a dormir mirando el techo pensando en ese casi..mp3"},
+   {t:"Plata merecida, sí, pero el oro lo sigue mirando de reojo.",a:"audios/Plata merecida, sí, pero el oro lo sigue mirando de reojo..mp3"},
+   {t:"Perder una final duele en el alma, pero al menos cayó de pie y con estilo.",a:"audios/Perder una final duele en el alma, pero al menos cayó de pie y con estilo..mp3"},
+   {t:"Llegar hasta esta instancia ya es mucho más de lo que la mayoría puede contar.",a:"audios/Llegar hasta esta instancia ya es mucho más de lo que la mayoría puede contar..mp3"},
+   {t:"La revancha se empieza a cocinar desde esta misma noche. Atención con este chico.",a:"audios/La revancha se empieza a cocinar desde esta misma noche. Atención con este chico..mp3"}],
+  [{t:"El bronce también brilla... bueno, un poquito menos, pero brilla.",a:"audios/El bronce también brilla... bueno, un poquito menos, pero brilla..mp3"},
+   {t:"Se subió al podio, que en este torneo ya es decir bastante.",a:"audios/Se subió al podio, que en este torneo ya es decir bastante..mp3"},
+   {t:"A un paso del llanto y a otro de la gloria. Bienvenido al tercer escalón.",a:"audios/A un paso del llanto y a otro de la gloria. Bienvenido al tercer escalón..mp3"},
+   {t:"Medalla de bronce, pero con mentalidad de quien vino a pelearlo todo.",a:"audios/Medalla de bronce, pero con mentalidad de quien vino a pelearlo todo..mp3"},
+   {t:"No es el lugar central de la foto, pero al menos salió sonriendo en la foto.",a:"audios/No es el lugar central de la foto, pero al menos salió sonriendo en la foto..mp3"}]
+];
 ['pixula2','copa_pixula_6xta_edicion_v1','copa_pixula_historial_v1'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
 let S;try{S=JSON.parse(sessionStorage.getItem('mc3'))}catch(e){}
 if(!S||!S.pl){S={n:3,game:'FC 25',lig:'ALL',mode:'ko',two:false,kt:false,fin:true,theme:'auto',pl:Array.from({length:8},()=>({name:'',abbr:'',club:''})),seed:sh(3)};build()}
@@ -215,16 +233,24 @@ S.stars=S.stars||[];
 S.theme=S.theme||'auto';
 const save=()=>{try{sessionStorage.setItem('mc3',JSON.stringify(S))}catch(e){}};
 const sysMq=window.matchMedia('(prefers-color-scheme: light)');
+function syncThemeBtn(){
+  const b=$('bt');if(!b)return;
+  const m=S.theme||'auto';
+  b.classList.toggle('is-auto',m==='auto');
+  b.classList.toggle('on',m!=='auto');
+  b.title=m==='auto'?'Tema: Auto (sistema) — clic para Oscuro':m==='dark'?'Tema: Oscuro — clic para Claro':'Tema: Claro — clic para Auto';
+}
 function applyTheme(){
   const mode=S.theme||'auto';
   const isLight=mode==='light'||(mode==='auto'&&sysMq.matches);
   document.body.classList.toggle('light',isLight);
+  syncThemeBtn();
 }
-function setTheme(m){
-  S.theme=m;
+function cycleTheme(){
+  const order=['auto','dark','light'];
+  S.theme=order[(order.indexOf(S.theme||'auto')+1)%order.length];
   save();
   applyTheme();
-  setup();
 }
 sysMq.addEventListener('change',()=>{if((S.theme||'auto')==='auto')applyTheme()});
 applyTheme();
@@ -285,7 +311,6 @@ navigator.clipboard.writeText(t).then(()=>toast('Resultados copiados'),()=>toast
 function desc(){const n=S.n;return n==2?'Final directa':n==3||n==5||(n==4&&S.mode=='liga')?'Liguilla'+(S.fin?' + gran final entre los 2 mejores':' (gana el líder)'):n==4?'Semifinales, final y tercer puesto':n==8?'Cuartos, semifinales, final y tercer puesto':'Dos grupos ('+(n==6?'3 y 3':'4 y 3')+'), semifinales cruzadas, final y tercer puesto'}
 function setup(){const tg=(l,v,f)=>`<label class="tg"><input type="checkbox" ${v?'checked':''} onchange="chg(()=>S.${f}=!S.${f})"> ${l}</label>`,hasK=S.ko.some(t=>t.id!='F'||S.n==2);
 $('cfg').innerHTML=`<div class="r"><span>Juego</span><select>${GAMES.map(g=>`<option ${g==S.game?'selected':'disabled'}>${g}${g==S.game?'':' — no disponible'}</option>`).join('')}</select></div>
-<div class="r"><span>Tema</span>${[['auto','Auto (sistema)'],['dark','Oscuro'],['light','Claro']].map(([v,t])=>`<button class="${S.theme==v?'on':''}" onclick="setTheme('${v}')">${t}</button>`).join('')}</div>
 <div class="r"><span>Jugadores</span>${[2,3,4,5,6,7,8].map(k=>`<button class="${S.n==k?'on':''}" onclick="chg(()=>S.n=${k})">${k}</button>`).join('')}</div>
 ${S.n==4?`<div class="r"><span>Formato</span>${[['ko','Semifinales'],['liga','Liguilla']].map(([v,t])=>`<button class="${S.mode==v?'on':''}" onclick="chg(()=>S.mode='${v}')">${t}</button>`).join('')}</div>`:''}
 <div class="r"><span>Reglas</span>${S.g.length?tg(S.g.length>1?'Grupos ida y vuelta':'Liguilla ida y vuelta',S.two,'two'):''}${hasK?tg('Eliminatorias ida y vuelta',S.kt,'kt'):''}${S.g.length==1?tg('Gran final entre los 2 mejores',S.fin,'fin'):''}</div>
@@ -315,82 +340,9 @@ for(let i=0;i<S.n;i++){let e=h.children[i];if(!e){e=document.createElement('div'
 const t=`${crest(i,86)}<b>${esc(nm(i))}</b><small>${esc(clubTxt(i))}</small>`;if(e._h!==t){e._h=t;e.title=clubFull(i);e.firstChild.innerHTML=t}}}
 // ---------- Podio épico ----------
 let TM=[],curAud=null,_skipStep=null;
-const AUDIOS={
-  "cuando se juega con esta jerarquia sobran las explicaciones que barbaridad":"audios/cuando se juega con esta jerarquia.mp3",
-  "cuando se juega con esta jerarquia":"audios/cuando se juega con esta jerarquia.mp3",
-  "desde los doce pasos no le tiembla el pulso":"audios/desde los doce pasos no le tiembla el pulso.mp3",
-  "empato mas de lo que cualquiera quisiera pero cuando la pelota quemaba aparecio y gano":"audios/Empató más de lo que cualquiera quisiera, pero cuando la pelota quemaba, apareció y ganó..mp3",
-  "empato mas de lo que cualquiera quisiera":"audios/empato mas de lo que cualquiera quisiera.mp3",
-  "final a penales y los nervios no lo traicionaron campeon con suspenso hasta el ultimo suspiro":"audios/Final a penales y los nervios no lo traicionaron. Campeón con suspenso hasta el último suspiro..mp3",
-  "hoy el trono tiene nombre y apellido manana todo apunta a que tambien":"audios/hoy el trono tiene nombre y apellido.mp3",
-  "hoy el trono tiene nombre y apellido":"audios/hoy el trono tiene nombre y apellido.mp3",
-  "le llegaron por todos lados sufrio como loco pero metio uno mas que el rival que locura":"audios/Le llegaron por todos lados, sufrió como loco, pero metió uno más que el rival. ¡Qué locura!.mp3",
-  "por la minima con el corazon en la garganta asi se forjan las verdaderas leyendas":"audios/Por la mínima, con el corazón en la garganta..mp3",
-  "por la minima con el corazon en la garganta":"audios/Por la mínima, con el corazón en la garganta..mp3",
-  "para guardarlo en la memoria del manuelazo este chico acaba de escribir historia":"audios/que barbaridad, para guardarlo en la memoria del manuelazo.mp3",
-  "que barbaridad":"audios/que barbaridad, para guardarlo en la memoria del manuelazo.mp3",
-  "senoras y senores la copa ya tiene dueno y creame no la piensa soltar":"audios/Señoras y señores la copa ya tiene dueño.mp3",
-  "senoras y senores la copa ya tiene dueno":"audios/Señoras y señores la copa ya tiene dueño.mp3",
-  "sin lujos sin sobras con lo justo y necesario":"audios/sin lujos sin sobras con lo justo y necesario.mp3",
-  "todavia se comenta esa goleada historica":"audios/Todavia se comenta esa goleada historica.mp3",
-  "todo se decidio por detalles":"audios/Todo se decidio por detalles.mp3",
-  "un torneo parejisimo todo decidido por un suspiro y aun asi se quedo con la gloria":"audios/Un torneo parejísimo, todo decidido por un suspiro, y aun así se quedó con la gloria.mp3",
-  "una final decidida por un solo gol ese minimo margen valio una copa eterna":"audios/Una final decidida por un solo gol. Ese mínimo margen valió una copa eterna..mp3",
-  "una lluvia de goles de principio a fin esto no fue un torneo fue un recital":"audios/Una lluvia de goles de principio a fin.mp3",
-  "una lluvia de goles de principio a fin":"audios/Una lluvia de goles de principio a fin.mp3",
-  "y todavia esta pidiendo la revancha":"audios/Y todavia esta pidiendo la revancha.mp3",
-  "gol en absolutamente todos los partidos siempre llego siempre aviso y siempre pego":"audios/[Fernando Palomo 1]Gol e......egó._.mp3",
-  "invicto en todo el campeonato intocable intentaron bajarlo y nadie pudo":"audios/[Fernando Palomo 1]Invic......do.__.mp3",
-  "mamita querida esa diferencia de gol no gano el torneo lo paso por encima":"audios/[Fernando Palomo 1]Mamit......ima._.mp3",
-  "pleno absoluto de victorias una aplanadora de principio a fin no dejo ni las migajas":"audios/[Fernando Palomo 1]Pleno......s.___.mp3",
-  "puso un candado en el arco pasar por ahi era practicamente imposible":"audios/[Fernando Palomo 1]Puso ......ble._.mp3",
-  "a un solo gol de la gloria eterna literalmente a un suspiro":"audios/A un solo gol de la gloria eterna. Literalmente a un suspiro..mp3",
-  "aguanto el arco en cero todo el torneo y justo en la final se le abrio la puerta":"audios/Aguantó el arco en cero todo el torneo y justo en la final se le abrió la puerta..mp3",
-  "casi muy casi ahora a dormir mirando el techo pensando en ese casi":"audios/Casi... muy casi. Ahora a dormir mirando el techo pensando en ese casi..mp3",
-  "cayo en los penales de la final estuvo a un solo disparo de levantar la copa":"audios/Cayó en los penales de la final. Estuvo a un solo disparo de levantar la copa..mp3",
-  "cayo en los penales eso duele el doble que perder en los noventa y lo sabe":"audios/Cayó en los penales. Eso duele el doble que perder en los noventa, y lo sabe..mp3",
-  "con lo justo en ataque se metio en la final milagroso lo suyo pero hasta ahi llego":"audios/Con lo justo en ataque se metió en la final. Milagroso lo suyo, pero hasta ahí llegó..mp3",
-  "la revancha se empieza a cocinar desde esta misma noche atencion con este chico":"audios/La revancha se empieza a cocinar desde esta misma noche. Atención con este chico..mp3",
-  "llegar hasta esta instancia ya es mucho mas de lo que la mayoria puede contar":"audios/Llegar hasta esta instancia ya es mucho más de lo que la mayoría puede contar..mp3",
-  "llego a la final con numeros en rojo a pura garra y corazon nadie le quita lo bailado":"audios/Llegó a la final con números en rojo, a pura garra y corazón. Nadie le quita lo bailado..mp3",
-  "mamita querida le entraron por todas partes en el torneo pero igual se colo en la final":"audios/Mamita querida, le entraron por todas partes en el torneo, pero igual se coló en la final..mp3",
-  "mamita querida tremenda diferencia de gol y aun asi se va sin copa que cruel es el futbol":"audios/Mamita querida, tremenda diferencia de gol y aun así se va sin copa. Qué cruel es el fútbol..mp3",
-  "marco en todos los partidos solo le falto uno mas lamentablemente el mas importante":"audios/Marcó en todos los partidos. Solo le faltó uno más lamentablemente, el más importante..mp3",
-  "no habia perdido con nadie hasta que se topo con el unico rival que no podia perder":"audios/No había perdido con nadie hasta que se topó con el único rival que no podía perder..mp3",
-  "pego fuerte todo el campeonato se canso de hacer goles pero en la ultima no alcanzo":"audios/Pegó fuerte todo el campeonato, se cansó de hacer goles, pero en la última no alcanzó..mp3",
-  "perder una final duele en el alma pero al menos cayo de pie y con estilo":"audios/Perder una final duele en el alma, pero al menos cayó de pie y con estilo..mp3",
-  "perdio la final por un solo gol ese golcito le va a dar vueltas en la cabeza toda la semana":"audios/Perdió la final por un solo gol. Ese golcito le va a dar vueltas en la cabeza toda la semana..mp3",
-  "plata merecida si pero el oro lo sigue mirando de reojo":"audios/Plata merecida, sí, pero el oro lo sigue mirando de reojo..mp3",
-  "tanto empate en el camino termino pasando factura la copa se escapo por centimetros":"audios/Tanto empate en el camino terminó pasando factura La copa se escapó por centímetros..mp3",
-  "todo se definia por detalles minimos y esta vez la moneda cayo del otro lado":"audios/Todo se definia por detalles minimos y esta vez la moneda cayo del otro lado..mp3",
-  "torneo parejisimo y se quedo en la orilla cerca mamita querida que cerca estuvo":"audios/Torneo parejísimo y se quedó en la orilla. Cerca... mamita querida, qué cerca estuvo..mp3",
-  "venia de meter una goleada de escandalo pero la final fue una historia completamente distinta":"audios/Venía de meter una goleada de escándalo, pero la final fue una historia completamente distinta..mp3",
-  "a un gol de pelear por el oro este bronce sabe a poco pero algo es algo":"audios/A un gol de pelear por el oro. Este bronce sabe a poco, pero algo es algo..mp3",
-  "a un paso del llanto y a otro de la gloria bienvenido al tercer escalon":"audios/A un paso del llanto y a otro de la gloria. Bienvenido al tercer escalón..mp3",
-  "ataque total de principio a fin si hubiera defendido la mitad de lo que ataco seria campeon":"audios/Ataque total de principio a fin. Si hubiera defendido la mitad de lo que atacó, sería campeón..mp3",
-  "cayo en semifinales por un solo gol a nada de meterse en la gran final":"audios/Cayó en semifinales por un solo gol. A nada de meterse en la gran final..mp3",
-  "cero victorias y aun asi esta en el podio que alguien me explique este fenomeno":"audios/Cero victorias y aun así está en el podio. Que alguien me explique este fenómeno..mp3",
-  "cerro el arco cuando mas importaba la defensa le termino regalando la medalla":"audios/Cerró el arco cuando más importaba. La defensa le terminó regalando la medalla..mp3",
-  "dejo una goleada memorables en el camino este bronce se gano a puro golpe":"audios/Dejó una goleada memorables en el camino. Este bronce se ganó a puro golpe..mp3",
-  "dejo una goleada memorable en el camino este bronce se gano a puro golpe":"audios/Dejó una goleada memorables en el camino. Este bronce se ganó a puro golpe..mp3",
-  "el bronce tambien brilla bueno un poquito menos pero brilla":"audios/El bronce también brilla... bueno, un poquito menos, pero brilla..mp3",
-  "empato medio torneo el bronce llego simplemente por mantenerse de pie":"audios/Empató medio torneo... el bronce llegó simplemente por mantenerse de pie..mp3",
-  "hizo goles en todos los partidos nunca se escondio pero le falto un paso mas":"audios/Hizo goles en todos los partidos. Nunca se escondió, pero le faltó un paso más..mp3",
-  "los penales lo dejaron en el podio un bronce sufrido y con mucho suspenso":"audios/Los penales lo dejaron en el podio. Un bronce sufrido y con mucho suspenso..mp3",
-  "medalla de bronce pero con mentalidad de quien vino a pelearlo todo":"audios/Medalla de bronce, pero con mentalidad de quien vino a pelearlo todo..mp3",
-  "no es el lugar central de la foto pero al menos salio sonriendo en la foto":"audios/No es el lugar central de la foto, pero al menos salió sonriendo en la foto..mp3",
-  "numeros de campeon diferencia de gol de escandalo y se va con el bronce que injusticia":"audios/Números de campeón, diferencia de gol de escándalo... y se va con el bronce. Qué injusticia..mp3",
-  "se quedo en los penales de semifinales a un disparo de jugar la final":"audios/Se quedó en los penales de semifinales. A un disparo de jugar la final..mp3",
-  "se subio al podio que en este torneo ya es decir bastante":"audios/Se subió al podio, que en este torneo ya es decir bastante..mp3",
-  "sufrio de principio a fin con los goles en contra pero el podio no se lo quita nadie":"audios/Sufrió de principio a fin con los goles en contra, pero el podio no se lo quita nadie..mp3",
-  "todo se definio por detalles y al menos tuvo el caracter para pelear el bronce":"audios/Todo se definió por detalles. Y al menos tuvo el carácter para pelear el bronce..mp3",
-  "torneo parejisimo un gol mas en el momento justo y la historia era otra":"audios/Torneo parejísimo un gol más en el momento justo y la historia era otra..mp3",
-  "sin perder un solo partido y termina tercero mamita querida que cruel es este formato":"audios/Sin perder un solo partido y termina tercero. Mamita querida, qué cruel es este formato.mp3"
-};
 const normAud=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();
-function playAud(txt,onDur,onDone){
+function playAud(src,onDur,onDone){
   if(curAud){curAud.pause();curAud=null}
-  const key=normAud(txt),src=AUDIOS[key]||Object.entries(AUDIOS).find(([k])=>key.includes(k)||k.includes(key))?.[1];
   if(!src)return;
   const a=new Audio(encodeURI(src));
   curAud=a;
@@ -425,10 +377,54 @@ S.lg.forEach(m=>m.d&&f(m.h,m.a,m.x,m.y));
 S.ko.forEach(t=>{t.L.forEach(l=>l.d&&f(l.h,l.a,l.x,l.y));const w=out(t);if(w&&agg(t)[0]==agg(t)[1]){if(w.w==i)o.pw++;if(w.l==i)o.pl++}const x=tie(t);if(x){if(t.id=='F'){o.fm=x.m;o.fp=x.p?1:0}else if(t.id!='T3'&&!x.won){o.sm=x.m;o.sp=x.p?1:0}}});
 o.dg=o.gf-o.gc;o.tc=o.tn?o.tt/o.tn:0;return o}
 const CND={all:s=>s.pj>1&&s.g==s.pj,none:s=>s.pj>1&&s.p==s.pj,big:s=>s.dg>=5,neg:s=>s.dg<=-3,cs:s=>s.cs>=2&&s.cs*2>=s.pj,sc:s=>s.pj>2&&s.sc==s.pj,unb:s=>s.pj>1&&!s.p&&s.g<s.pj,dr:s=>s.e>1&&s.e*2>=s.pj,pen:s=>s.pw+s.pl>0,mw:s=>s.mw>=4,hi:s=>s.pj>0&&s.gf>=3*s.pj,lo:s=>s.pj>1&&s.gf<=s.pj,suf:s=>s.pj>1&&s.gc>=s.pj*2,f1:s=>s.fm==1,fp:s=>s.fp==1,aj:s=>s.tn>2&&s.tc>=.6,sm1:s=>s.sm==1,sp:s=>s.sp==1};
-const PX=[[["all","Pleno absoluto de victorias. Una aplanadora, de principio a fin. No dejó ni las migajas.","{pj} partidos, {pj} victorias sin pestañear"],["unb","Invicto en todo el campeonato. Intocable. Intentaron bajarlo y nadie pudo.","Cero derrotas en {pj} partidos"],["big","Mamita querida, esa diferencia de gol... No ganó el torneo, lo pasó por encima.","Diferencia de gol +{dg}"],["cs","Puso un candado en el arco. Pasar por ahí era prácticamente imposible.","Arco en cero en {cs} de {pj} partidos"],["sc","Gol en absolutamente todos los partidos. Siempre llegó, siempre avisó y siempre pegó.","Marcó en los {pj} partidos"],["hi","Una lluvia de goles de principio a fin. Esto no fue un torneo, fue un recital.","{gf} goles a favor en {pj} partidos"],["mw","Todavía se comenta esa goleada histórica.","Mayor triunfo por {mw} goles"],["pen","Desde los doce pasos no le tiembla el pulso.","Definición desde los doce pasos"],["dr","Empató más de lo que cualquiera quisiera, pero cuando la pelota quemaba, apareció y ganó.","{e} empates en {pj} partidos"],["lo","Sin lujos, sin sobras, con lo justo y necesario.","{gf} goles anotados en {pj} partidos"],["suf","Le llegaron por todos lados, sufrió como loco, pero metió uno más que el rival. ¡Qué locura!","{gc} goles en contra en {pj} partidos"],["!f1","Una final decidida por un solo gol. Ese mínimo margen valió una copa eterna.","Final ganada por 1 gol"],["!f1","Por la mínima, con el corazón en la garganta. Así se forjan las verdaderas leyendas.","Definición por la mínima"],["!fp","Final a penales y los nervios no lo traicionaron. Campeón con suspenso hasta el último suspiro.","Campeón en definición por penales"],["!aj","Todo se decidió por detalles, y al final el detalle fue suyo.","Torneo con alta paridad de principio a fin"],["!aj","Un torneo parejísimo, todo decidido por un suspiro, y aun así se quedó con la gloria.","Torneo con alta paridad de principio a fin"]],
-[["pen","Cayó en los penales. Eso duele el doble que perder en los noventa, y lo sabe.","Eliminado/caído desde los doce pasos"],["big","Mamita querida, tremenda diferencia de gol y aun así se va sin copa. Qué cruel es el fútbol.","Diferencia de gol +{dg} sin título"],["cs","Aguantó el arco en cero todo el torneo... y justo en la final se le abrió la puerta.","{cs} vallas invictas en el torneo"],["sc","Marcó en todos los partidos. Solo le faltó uno más... lamentablemente, el más importante.","Gol en {pj} partidos"],["hi","Pegó fuerte todo el campeonato, se cansó de hacer goles, pero en la última no alcanzó.","{gf} goles a favor en {pj} partidos"],["mw","Venía de meter una goleada de escándalo, pero la final fue una historia completamente distinta.","Mayor triunfo por {mw} goles"],["unb","No había perdido con nadie... hasta que se topó con el único rival que no podía perder.","Cayó recién en el partido decisivo"],["dr","Tanto empate en el camino terminó pasando factura. La copa se escapó por centímetros.","{e} empates en {pj} partidos"],["neg","Llegó a la final con números en rojo, a pura garra y corazón. Nadie le quita lo bailado.","Diferencia de gol {dg}"],["lo","Con lo justo en ataque se metió en la final. Milagroso lo suyo, pero hasta ahí llegó.","{gf} goles anotados en {pj} partidos"],["!f1","Perdió la final por un solo gol. Ese golcito le va a dar vueltas en la cabeza toda la semana.","Final perdida por 1 gol"],["!f1","A un solo gol de la gloria eterna. Literalmente a un suspiro.","A 1 gol del campeonato"],["!fp","Cayó en los penales de la final. Estuvo a un solo disparo de levantar la copa.","Subcampeón en penales"],["!aj","Torneo parejísimo y se quedó en la orilla. Cerca... mamita querida, qué cerca estuvo.","Torneo apretado hasta el final"],["!aj","Todo se definía por detalles mínimos, y esta vez la moneda cayó del otro lado.","Definido por detalles mínimos"]],
-[["none","Cero victorias y aun así está en el podio. Que alguien me explique este fenómeno.","0 victorias en {pj} partidos"],["neg","Sufrió de principio a fin con los goles en contra, pero el podio no se lo quita nadie.","Diferencia de gol {dg}"],["cs","Cerró el arco cuando más importaba. La defensa le terminó regalando la medalla.","{cs} partidos con arco en cero"],["big","Números de campeón, diferencia de gol de escándalo... y se va con el bronce. Qué injusticia.","Diferencia de gol +{dg}"],["sc","Hizo goles en todos los partidos. Nunca se escondió, pero le faltó un paso más.","Gol en todos los partidos"],["dr","Empató medio torneo... el bronce llegó simplemente por mantenerse de pie.","{e} empates en {pj} partidos"],["pen","Los penales lo dejaron en el podio. Un bronce sufrido y con mucho suspenso.","Definición desde el punto penal"],["mw","Dejó una goleada memorable en el camino. Este bronce se ganó a puro golpe.","Triunfo máximo de +{mw} goles"],["hi","Ataque total de principio a fin. Si hubiera defendido la mitad de lo que atacó, sería campeón.","{gf} goles a favor en {pj} partidos"],["unb","Sin perder un solo partido y termina tercero. Mamita querida, qué cruel es este formato.","Invicto en {pj} partidos sin título"],["!sm1","Cayó en semifinales por un solo gol. A nada de meterse en la gran final.","Semifinal perdida por 1 gol"],["!sm1","A un gol de pelear por el oro. Este bronce sabe a poco, pero algo es algo.","A 1 gol de la final"],["!sp","Se quedó en los penales de semifinales. A un disparo de jugar la final.","Semifinal definida en penales"],["!aj","Torneo parejísimo: un gol más en el momento justo y la historia era otra.","Torneo parejo de principio a fin"],["!aj","Todo se definió por detalles, y al menos tuvo el carácter para pelear el bronce.","Definido por detalles"]]];
-function phrObj(k,i){const s=pst(i),sub=x=>String(x||'').replace(/\{(\w+)\}/g,(_,w)=>s[w]),m=PX[k].filter(([c])=>CND[c.replace('!','')](s)),h=m.filter(([c])=>c[0]=='!');if(m.length){const a=h.length?h:m,it=a[S.phr[k]%a.length];return{txt:sub(it[1]),note:it[2]?sub(it[2]):''}}const l=PH[k];return{txt:sub(l[S.phr[k]%l.length]),note:''}}
+const PX=[
+  [["all","Pleno absoluto de victorias. Una aplanadora, de principio a fin. No dejó ni las migajas.","{pj} partidos, {pj} victorias sin pestañear","audios/[Fernando Palomo 1]Pleno......s.___.mp3"],
+   ["unb","Invicto en todo el campeonato. Intocable. Intentaron bajarlo y nadie pudo.","Cero derrotas en {pj} partidos","audios/[Fernando Palomo 1]Invic......do.__.mp3"],
+   ["big","Mamita querida, esa diferencia de gol... No ganó el torneo, lo pasó por encima.","Diferencia de gol +{dg}","audios/[Fernando Palomo 1]Mamit......ima._.mp3"],
+   ["cs","Puso un candado en el arco. Pasar por ahí era prácticamente imposible.","Arco en cero en {cs} de {pj} partidos","audios/[Fernando Palomo 1]Puso ......ble._.mp3"],
+   ["sc","Gol en absolutamente todos los partidos. Siempre llegó, siempre avisó y siempre pegó.","Marcó en los {pj} partidos","audios/[Fernando Palomo 1]Gol e......egó._.mp3"],
+   ["hi","Una lluvia de goles de principio a fin. Esto no fue un torneo, fue un recital.","{gf} goles a favor en {pj} partidos","audios/Una lluvia de goles de principio a fin.mp3"],
+   ["mw","Todavía se comenta esa goleada histórica.","Mayor triunfo por {mw} goles","audios/Todavia se comenta esa goleada historica.mp3"],
+   ["pen","Desde los doce pasos no le tiembla el pulso.","Definición desde los doce pasos","audios/desde los doce pasos no le tiembla el pulso.mp3"],
+   ["dr","Empató más de lo que cualquiera quisiera, pero cuando la pelota quemaba, apareció y ganó.","{e} empates en {pj} partidos","audios/Empató más de lo que cualquiera quisiera, pero cuando la pelota quemaba, apareció y ganó..mp3"],
+   ["lo","Sin lujos, sin sobras, con lo justo y necesario.","{gf} goles anotados en {pj} partidos","audios/sin lujos sin sobras con lo justo y necesario.mp3"],
+   ["suf","Le llegaron por todos lados, sufrió como loco, pero metió uno más que el rival. ¡Qué locura!","{gc} goles en contra en {pj} partidos","audios/Le llegaron por todos lados, sufrió como loco, pero metió uno más que el rival. ¡Qué locura!.mp3"],
+   ["!f1","Una final decidida por un solo gol. Ese mínimo margen valió una copa eterna.","Final ganada por 1 gol","audios/Una final decidida por un solo gol. Ese mínimo margen valió una copa eterna..mp3"],
+   ["!f1","Por la mínima, con el corazón en la garganta. Así se forjan las verdaderas leyendas.","Definición por la mínima","audios/Por la mínima, con el corazón en la garganta..mp3"],
+   ["!fp","Final a penales y los nervios no lo traicionaron. Campeón con suspenso hasta el último suspiro.","Campeón en definición por penales","audios/Final a penales y los nervios no lo traicionaron. Campeón con suspenso hasta el último suspiro..mp3"],
+   ["!aj","Todo se decidió por detalles, y al final el detalle fue suyo.","Torneo con alta paridad de principio a fin","audios/Todo se decidio por detalles.mp3"],
+   ["!aj","Un torneo parejísimo, todo decidido por un suspiro, y aun así se quedó con la gloria.","Torneo con alta paridad de principio a fin","audios/Un torneo parejísimo, todo decidido por un suspiro, y aun así se quedó con la gloria.mp3"]],
+  [["pen","Cayó en los penales. Eso duele el doble que perder en los noventa, y lo sabe.","Eliminado/caído desde los doce pasos","audios/Cayó en los penales. Eso duele el doble que perder en los noventa, y lo sabe..mp3"],
+   ["big","Mamita querida, tremenda diferencia de gol y aun así se va sin copa. Qué cruel es el fútbol.","Diferencia de gol +{dg} sin título","audios/Mamita querida, tremenda diferencia de gol y aun así se va sin copa. Qué cruel es el fútbol..mp3"],
+   ["cs","Aguantó el arco en cero todo el torneo... y justo en la final se le abrió la puerta.","{cs} vallas invictas en el torneo","audios/Aguantó el arco en cero todo el torneo y justo en la final se le abrió la puerta..mp3"],
+   ["sc","Marcó en todos los partidos. Solo le faltó uno más... lamentablemente, el más importante.","Gol en {pj} partidos","audios/Marcó en todos los partidos. Solo le faltó uno más lamentablemente, el más importante..mp3"],
+   ["hi","Pegó fuerte todo el campeonato, se cansó de hacer goles, pero en la última no alcanzó.","{gf} goles a favor en {pj} partidos","audios/Pegó fuerte todo el campeonato, se cansó de hacer goles, pero en la última no alcanzó..mp3"],
+   ["mw","Venía de meter una goleada de escándalo, pero la final fue una historia completamente distinta.","Mayor triunfo por {mw} goles","audios/Venía de meter una goleada de escándalo, pero la final fue una historia completamente distinta..mp3"],
+   ["unb","No había perdido con nadie... hasta que se topó con el único rival que no podía perder.","Cayó recién en el partido decisivo","audios/No había perdido con nadie hasta que se topó con el único rival que no podía perder..mp3"],
+   ["dr","Tanto empate en el camino terminó pasando factura. La copa se escapó por centímetros.","{e} empates en {pj} partidos","audios/Tanto empate en el camino terminó pasando factura La copa se escapó por centímetros..mp3"],
+   ["neg","Llegó a la final con números en rojo, a pura garra y corazón. Nadie le quita lo bailado.","Diferencia de gol {dg}","audios/Llegó a la final con números en rojo, a pura garra y corazón. Nadie le quita lo bailado..mp3"],
+   ["lo","Con lo justo en ataque se metió en la final. Milagroso lo suyo, pero hasta ahí llegó.","{gf} goles anotados en {pj} partidos","audios/Con lo justo en ataque se metió en la final. Milagroso lo suyo, pero hasta ahí llegó..mp3"],
+   ["!f1","Perdió la final por un solo gol. Ese golcito le va a dar vueltas en la cabeza toda la semana.","Final perdida por 1 gol","audios/Perdió la final por un solo gol. Ese golcito le va a dar vueltas en la cabeza toda la semana..mp3"],
+   ["!f1","A un solo gol de la gloria eterna. Literalmente a un suspiro.","A 1 gol del campeonato","audios/A un solo gol de la gloria eterna. Literalmente a un suspiro..mp3"],
+   ["!fp","Cayó en los penales de la final. Estuvo a un solo disparo de levantar la copa.","Subcampeón en penales","audios/Cayó en los penales de la final. Estuvo a un solo disparo de levantar la copa..mp3"],
+   ["!aj","Torneo parejísimo y se quedó en la orilla. Cerca... mamita querida, qué cerca estuvo.","Torneo apretado hasta el final","audios/Torneo parejísimo y se quedó en la orilla. Cerca... mamita querida, qué cerca estuvo..mp3"],
+   ["!aj","Todo se definía por detalles mínimos, y esta vez la moneda cayó del otro lado.","Definido por detalles mínimos","audios/Todo se definia por detalles minimos y esta vez la moneda cayo del otro lado..mp3"]],
+  [["none","Cero victorias y aun así está en el podio. Que alguien me explique este fenómeno.","0 victorias en {pj} partidos","audios/Cero victorias y aun así está en el podio. Que alguien me explique este fenómeno..mp3"],
+   ["neg","Sufrió de principio a fin con los goles en contra, pero el podio no se lo quita nadie.","Diferencia de gol {dg}","audios/Sufrió de principio a fin con los goles en contra, pero el podio no se lo quita nadie..mp3"],
+   ["cs","Cerró el arco cuando más importaba. La defensa le terminó regalando la medalla.","{cs} partidos con arco en cero","audios/Cerró el arco cuando más importaba. La defensa le terminó regalando la medalla..mp3"],
+   ["big","Números de campeón, diferencia de gol de escándalo... y se va con el bronce. Qué injusticia.","Diferencia de gol +{dg}","audios/Números de campeón, diferencia de gol de escándalo... y se va con el bronce. Qué injusticia..mp3"],
+   ["sc","Hizo goles en todos los partidos. Nunca se escondió, pero le faltó un paso más.","Gol en todos los partidos","audios/Hizo goles en todos los partidos. Nunca se escondió, pero le faltó un paso más..mp3"],
+   ["dr","Empató medio torneo... el bronce llegó simplemente por mantenerse de pie.","{e} empates en {pj} partidos","audios/Empató medio torneo... el bronce llegó simplemente por mantenerse de pie..mp3"],
+   ["pen","Los penales lo dejaron en el podio. Un bronce sufrido y con mucho suspenso.","Definición desde el punto penal","audios/Los penales lo dejaron en el podio. Un bronce sufrido y con mucho suspenso..mp3"],
+   ["mw","Dejó una goleada memorable en el camino. Este bronce se ganó a puro golpe.","Triunfo máximo de +{mw} goles","audios/Dejó una goleada memorables en el camino. Este bronce se ganó a puro golpe..mp3"],
+   ["hi","Ataque total de principio a fin. Si hubiera defendido la mitad de lo que atacó, sería campeón.","{gf} goles a favor en {pj} partidos","audios/Ataque total de principio a fin. Si hubiera defendido la mitad de lo que atacó, sería campeón..mp3"],
+   ["unb","Sin perder un solo partido y termina tercero. Mamita querida, qué cruel es este formato.","Invicto en {pj} partidos sin título","audios/Sin perder un solo partido y termina tercero. Mamita querida, qué cruel es este formato.mp3"],
+   ["!sm1","Cayó en semifinales por un solo gol. A nada de meterse en la gran final.","Semifinal perdida por 1 gol","audios/Cayó en semifinales por un solo gol. A nada de meterse en la gran final..mp3"],
+   ["!sm1","A un gol de pelear por el oro. Este bronce sabe a poco, pero algo es algo.","A 1 gol de la final","audios/A un gol de pelear por el oro. Este bronce sabe a poco, pero algo es algo..mp3"],
+   ["!sp","Se quedó en los penales de semifinales. A un disparo de jugar la final.","Semifinal definida en penales","audios/Se quedó en los penales de semifinales. A un disparo de jugar la final..mp3"],
+   ["!aj","Torneo parejísimo: un gol más en el momento justo y la historia era otra.","Torneo parejo de principio a fin","audios/Torneo parejísimo un gol más en el momento justo y la historia era otra..mp3"],
+   ["!aj","Todo se definió por detalles, y al menos tuvo el carácter para pelear el bronce.","Definido por detalles","audios/Todo se definió por detalles. Y al menos tuvo el carácter para pelear el bronce..mp3"]]];
+function phrObj(k,i){const s=pst(i),sub=x=>String(x||'').replace(/\{(\w+)\}/g,(_,w)=>s[w]),m=PX[k].filter(([c])=>CND[c.replace('!','')](s)),h=m.filter(([c])=>c[0]=='!');if(m.length){const a=h.length?h:m,it=a[S.phr[k]%a.length];return{txt:sub(it[1]),note:it[2]?sub(it[2]):'',aud:it[3]||''}}const it=PH[k][S.phr[k]%PH[k].length];return{txt:sub(it.t),note:'',aud:it.a||''}}
 const phr=(k,i)=>phrObj(k,i).txt;
 const phrHtml=(k,i)=>{const o=phrObj(k,i);return`“${esc(o.txt)}”${o.note?`<span class="stnote">“${esc(o.note)}”</span>`:''}`};
 function showPod(){const r=pod();if(!r)return;clr();const z=innerWidth<=520?.8:Math.max(.85,Math.min(1.3,innerHeight/800)),H=[210,155,112].map(h=>h*z|0),PC=['#ffd23f','#dfe6ee','#e0883a'],LB=['Campeón','Subcampeón','Tercer lugar'],MD=['🥇','🥈','🥉'],FR=['0 -110vh','110vw 0','-110vw 0'],DR=['0 40px','-4vw 0','4vw 0'],ord=r.length==2?[1,0]:[1,0,2],ov=$('ov'),at=(ms,f)=>{const id=setTimeout(f,ms);TM.push(id);return id};
@@ -437,8 +433,8 @@ $('pod').innerHTML=`<div style="text-align:center;margin-bottom:22px"><h2>PODIO<
 ov.insertAdjacentHTML('beforeend',`<div class="lt"><i class="bm l"></i><i class="bm r"></i>${['l','r'].map(x=>`<div class="ls ${x}">${Array.from({length:14},(_,n)=>`<i style="--n:${n}"></i>`).join('')}</div>`).join('')}</div>`);
 ov.style.display='flex';
 const steps=[2,1,0].filter(k=>k<r.length).map(k=>{
-  const i=r[k],txt=phr(k,i),top=!k,en=top?1700:1500,hold=calcHold(txt,top);
-  return{k,i,txt,top,en,hold};
+  const i=r[k],po=phrObj(k,i),txt=po.txt,aud=po.aud,top=!k,en=top?1700:1500,hold=calcHold(txt,top);
+  return{k,i,txt,aud,top,en,hold};
 });
 let curIdx=-1,stepGuard=0;
 function finishAllCards(){
@@ -453,7 +449,7 @@ function runStep(idx){
   if(idx>=steps.length){finishAllCards();return}
   curIdx=idx;
   const gId=++stepGuard;
-  const{k,i,txt,top,en}=steps[idx];
+  const{k,i,txt,aud,top,en}=steps[idx];
   let hold=steps[idx].hold,flyTimer=null,done=false;
   const flyToPod=(fast)=>{
     if(done||gId!==stepGuard)return;
@@ -494,7 +490,7 @@ function runStep(idx){
     c.classList.add('rv');
     c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});
     playAud(
-      txt,
+      aud,
       audMs=>{
         if(gId!==stepGuard||done)return;
         if(audMs>hold){
