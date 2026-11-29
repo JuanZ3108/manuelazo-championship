@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manuelazo Championship</title>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Semi+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--mu:#93c4b7;--bg:#0a1b18;--fg:#eafff8;--box:#113029e8;--h2bg:#0a1b18;--inp:#18413a;--inpb:#34695e;--btnb:#5a9a8c;--line:#2d5f54;--glow1:#00e5a040;--glow2:#ff2bd626;--glow3:#ffb80026;--ovbg:#0a1b18fa;--ovfg:#fff;--phfg:#c4eadf;--phcol:#fff;--stnote:#93c4b7;--crestbg:#0d1d1a;--tsbg:#18413a;--scff:#0b1f1bf5;--fblb:#0b1f1be6}
 body.light{--mu:#4a6d64;--bg:#eef6f2;--fg:#0c241e;--box:#ffffffeb;--h2bg:#eef6f2;--inp:#e2f0ea;--inpb:#9bc2b5;--btnb:#6d9e90;--line:#bdd8cf;--glow1:#00c48c2b;--glow2:#e018b41c;--glow3:#e09b0024;--ovbg:#eef6f2fa;--ovfg:#0c241e;--phfg:#23473e;--phcol:#0c241e;--stnote:#44685f;--crestbg:#f3faf7;--tsbg:#dff0ea;--scff:#f7fcfaf8;--fblb:#f2faf7f2}
@@ -11,7 +11,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 body.light::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Cg fill='none' stroke='%230e8a5c' stroke-opacity='.15' stroke-width='2'%3E%3Crect x='10' y='10' width='380' height='580'/%3E%3Cpath d='M10 300h380'/%3E%3Ccircle cx='200' cy='300' r='60'/%3E%3Crect x='110' y='10' width='180' height='80'/%3E%3Crect x='110' y='510' width='180' height='80'/%3E%3C/g%3E%3C/svg%3E")}
 .w{max-width:1000px;margin:auto;padding:22px 14px 70px}
 header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
-h1{font:400 clamp(30px,7.5vw,56px)/1.05 Bungee;margin:0;color:#fff;text-shadow:0 0 4px #fff,0 0 16px #ff2bd6,0 0 38px #ff2bd6}
+h1{font:400 clamp(30px,7.5vw,56px)/1.05 Anton,Impact,sans-serif;margin:0;color:#fff;text-shadow:0 0 4px #fff,0 0 16px #ff2bd6,0 0 38px #ff2bd6}
 h1 i{font-style:normal;text-shadow:0 0 4px #fff,0 0 16px #2dffb0,0 0 38px #2dffb0}
 body.light h1{color:#0c241e;text-shadow:0 2px 14px #ff2bd633}
 body.light h1 i{color:#057a50;text-shadow:0 2px 14px #057a5033}
@@ -19,7 +19,7 @@ body.light h1 i{color:#057a50;text-shadow:0 2px 14px #057a5033}
 .mu{color:var(--mu)}small{font-size:13px}
 .box{--k:#2dffb0;margin:34px 0 0;padding:16px;background:var(--box);border:1.5px solid var(--k);border-radius:3px 22px 3px 22px;box-shadow:0 0 14px -3px var(--k),inset 0 0 24px -12px var(--k)}
 body.light .box{box-shadow:0 6px 20px -10px #0c241e33,0 0 10px -4px var(--k)}
-.box>h2{margin:-31px 0 10px;display:table;padding:0 10px;background:var(--h2bg);font:400 15px Bungee;color:var(--k);text-shadow:0 0 9px var(--k)}
+.box>h2{margin:-31px 0 10px;display:table;padding:0 10px;background:var(--h2bg);font:400 15px Anton,Impact,sans-serif;color:var(--k);text-shadow:0 0 9px var(--k)}
 body.light .box>h2{text-shadow:none}
 .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.r>span:first-child{min-width:96px;color:var(--mu)}
 button{font:700 15px 'Barlow Semi Condensed',sans-serif;color:var(--fg);background:none;border:1.5px solid var(--btnb);border-radius:2px 10px 2px 10px;padding:6px 13px;cursor:pointer}
@@ -58,7 +58,7 @@ body.light .tie h3{color:#b87400;text-shadow:none}
 body.light .win{color:#157a00;text-shadow:none;font-weight:700}
 .crest{flex:none}
 #ov{position:fixed;inset:0;z-index:9;background:var(--ovbg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px;overflow:auto}
-#ov h2{font:400 clamp(30px,7vw,52px) Bungee;margin:0;color:var(--ovfg);text-shadow:0 0 5px #fff,0 0 20px #ffd23f,0 0 44px #ffd23f}
+#ov h2{font:400 clamp(30px,7vw,52px) Anton,Impact,sans-serif;margin:0;color:var(--ovfg);text-shadow:0 0 5px #fff,0 0 20px #ffd23f,0 0 44px #ffd23f}
 body.light #ov h2{text-shadow:0 2px 14px #ffd23f88}
 .cols{display:flex;gap:10px;align-items:flex-end;justify-content:center;width:100%;max-width:880px}
 .col{flex:1;max-width:280px;text-align:center}
@@ -79,7 +79,7 @@ summary{cursor:pointer;color:var(--mu);font-size:14px;margin:2px 0 6px}.jr{displ
 body.light .hc{--k:#057a50}
 .hi{position:relative;display:grid;justify-items:center;gap:3px;animation:fl2 3.4s calc(var(--i)*-.55s) ease-in-out infinite;transition:translate .35s cubic-bezier(.3,1.7,.5,1),scale .35s cubic-bezier(.3,1.7,.5,1),opacity .3s}
 .hi .crest{transition:filter .3s}
-.hi b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px Bungee;color:var(--k);text-shadow:0 0 8px var(--k)}
+.hi b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px Anton,Impact,sans-serif;color:var(--k);text-shadow:0 0 8px var(--k)}
 body.light .hi b{text-shadow:none}
 .hi small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}
 .hc:hover .hi{scale:1.22;translate:0 -14px;z-index:2}
@@ -91,7 +91,7 @@ body.light .hi b{text-shadow:none}
 .col{position:relative;visibility:hidden}.col.in{visibility:visible}
 .col.in>*{animation:pop .6s var(--w,1.3s) both}
 .col>.ph{--w:1.6s}.g>.ph{--w:1.8s}
-.col>.bar{display:flex;justify-content:center;font:400 42px Bungee;color:var(--k);text-shadow:0 0 12px var(--k);background:linear-gradient(#0000,color-mix(in srgb,var(--k) 18%,transparent));border:1.5px solid var(--k);border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 0 22px -4px var(--k);transform-origin:bottom}
+.col>.bar{display:flex;justify-content:center;font:400 42px Anton,Impact,sans-serif;color:var(--k);text-shadow:0 0 12px var(--k);background:linear-gradient(#0000,color-mix(in srgb,var(--k) 18%,transparent));border:1.5px solid var(--k);border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 0 22px -4px var(--k);transform-origin:bottom}
 .col.in>.bar{animation:up .9s cubic-bezier(.2,.9,.3,1.1) both}
 .cw{position:relative;display:inline-block}.col.in>.cw{animation:zin .6s .8s cubic-bezier(.3,1.5,.5,1) both}
 .md{position:absolute;right:-18px;bottom:-6px;font-size:40px;transform-origin:50% 0;filter:drop-shadow(0 0 8px var(--k))}.g .md{font-size:54px;right:-24px}
@@ -126,7 +126,7 @@ body.light .col .lb,body.light .sc .lb{text-shadow:none}
 .col h3{color:var(--phcol);font-size:24px}
 @media(min-width:521px){.col small{font-size:15px}.col .ph{font-size:17px;color:var(--phcol)}}
 .sc small{font-size:16px}
-.sc h3{margin:10px 0 2px;font:400 clamp(24px,5vw,36px)/1.1 Bungee;color:var(--phcol);text-shadow:0 0 14px var(--k);word-break:break-word}
+.sc h3{margin:10px 0 2px;font:400 clamp(24px,5vw,36px)/1.1 Anton,Impact,sans-serif;color:var(--phcol);text-shadow:0 0 14px var(--k);word-break:break-word}
 body.light .sc h3{text-shadow:none}
 .sc .ph{min-height:0;margin:12px 0 0;font-size:clamp(17px,3.2vw,21px);color:var(--phcol);justify-content:center;align-items:center}
 @keyframes zin{from{opacity:0;transform:scale(.4)}}
@@ -169,7 +169,80 @@ body.light .sc h3{text-shadow:none}
 .fb .lb{background:var(--fblb);color:var(--k);padding:4px 18px;border-radius:30px;border:1px solid var(--k);box-shadow:0 2px 10px #000a}
 .mdb{filter:drop-shadow(0 4px 8px #000a)}
 .col>.bar{background:linear-gradient(#0a1b1844,#0a1b1899),var(--tx);text-shadow:0 2px 6px #000d,0 0 22px var(--k)}
-</style></head><body><div class="w">
+
+/* ===================== REDISEÑO RETRO · estilo FIFA 17 ===================== */
+:root{--ac:#2dffb0;--ok:#04110b;--ac2:#ff2bd6;--ik:#2dffb0;--hbg:#07241a;--b1:#0f4a35;--b2:#2dffb0;--b3:#ff2bd6;--t1:#fff;--pln:#2dffb0;--sl1:#2dffb01c;--sl2:#ff2bd62e;--ph:#7fb3a3;--btnbg:#0a2a20;--bg:#06170f;--box:#09231af2;--inp:#0f352a;--inpb:#2f7a64;--btnb:#4fb89c;--line:#1f5446}
+body.light{--ac:#18823e;--ok:#fffdf4;--ac2:#f5b400;--ik:#17301f;--hbg:#fffbe8;--b1:#3fa34d;--b2:#17301f;--b3:#f5b400;--t1:#17301f;--pln:#fff;--sl1:#ffffff24;--sl2:#ffffff40;--ph:#7b917d;--btnbg:#fffdf4;--bg:#4f9d3b;--fg:#17301f;--mu:#4a6650;--box:#fffdf4f2;--inp:#f3f7e8;--inpb:#b4cba8;--btnb:#17301f;--line:#d7e3c9;--ovbg:#f3f8e8f7;--ovfg:#17301f;--phfg:#2b4a35;--phcol:#17301f;--stnote:#4a6650;--crestbg:#fffdf4;--tsbg:#fffdf4;--scff:#fffdf4f8;--fblb:#fffdf4f2}
+
+/* cancha de fondo */
+.pf{position:fixed;inset:0;z-index:-3;pointer-events:none;background:repeating-linear-gradient(90deg,#0b2d1e 0 6.25vw,#0d3724 6.25vw 12.5vw)}
+body.light .pf{background:repeating-linear-gradient(90deg,#57a743 0 6.25vw,#4e9b3a 6.25vw 12.5vw)}
+.pf svg{position:absolute;inset:0;width:100%;height:100%}
+.pf .p{display:none}
+.pf use{stroke:var(--pln);stroke-width:3;stroke-linecap:round;stroke-opacity:.5}
+body:not(.light) .pf svg{filter:drop-shadow(0 0 5px #2dffb0)}
+body:not(.light) .pf use{stroke-opacity:.4}
+@media(max-aspect-ratio:1/1){.pf .l{display:none}.pf .p{display:block}}
+body:before{background:radial-gradient(ellipse 80% 55% at 50% 0,#ffffff24,transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 45%,#0a2e1a47 100%)}
+body:not(.light):before{background:radial-gradient(520px 380px at 8% 0,#2dffb02e,transparent 70%),radial-gradient(520px 380px at 94% 0,#ff2bd626,transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 38%,#000b 100%)}
+/* franjas diagonales laterales */
+body::after,body.light::after{background:linear-gradient(112deg,transparent 0 3%,var(--sl1) 3% 9%,transparent 9% 11%,var(--sl2) 11% 12.5%,transparent 12.5%),linear-gradient(112deg,transparent 0 87.5%,var(--sl2) 87.5% 89%,transparent 89% 91%,var(--sl1) 91% 97%,transparent 97%)}
+
+/* cabecera */
+header{position:relative;margin:6px 0 34px;padding:22px 28px 22px 30px;gap:16px 28px;align-items:center;justify-content:space-between;border-left:12px solid var(--ac);clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);background:linear-gradient(112deg,transparent 0 60%,var(--b1) 60% 74%,transparent 74% 76%,var(--b2) 76% 78%,transparent 78% 80%,var(--b3) 80% 82%,transparent 82%),var(--hbg)}
+header .r{margin:0;gap:10px}
+h1,body.light h1{font:400 clamp(40px,9vw,78px)/.95 Anton,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase;color:var(--t1);text-shadow:3px 3px 0 var(--ac2);transform:skewX(-9deg);transform-origin:0 100%}
+h1 i,body.light h1 i{display:inline-block;margin-left:.05em;padding:0 .22em;background:var(--ac);color:var(--ok);text-shadow:none;box-shadow:4px 4px 0 var(--ac2)}
+body.light h1 i{color:#fff}
+
+/* paneles */
+.box,body.light .box{--kk:var(--k);position:relative;margin:42px 0 0;padding:22px 20px 18px;border:2px solid var(--kk);border-radius:0;box-shadow:6px 6px 0 #0009,0 0 22px -6px var(--kk);background:linear-gradient(112deg,transparent 0 84%,color-mix(in srgb,var(--kk) 16%,transparent) 84% 90%,transparent 90% 92%,color-mix(in srgb,var(--kk) 16%,transparent) 92% 94%,transparent 94%),var(--box)}
+body.light .box{--kk:color-mix(in srgb,var(--k) 72%,#16301f);box-shadow:6px 6px 0 #17301f}
+.box>h2,body.light .box>h2{display:block;width:fit-content;margin:-37px 0 16px -26px;padding:6px 30px 3px 16px;font:400 22px/1.15 Anton,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);background:var(--kk);text-shadow:none;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+body.light .box>h2{background:#17301f;box-shadow:inset 9px 0 0 var(--kk);padding-left:26px}
+
+/* filas alineadas: etiqueta en columna fija, controles alineados debajo al envolver */
+#cfg .r,#pl>.r{position:relative;gap:10px;margin:0 0 12px;padding-left:150px;min-height:40px}
+#cfg .r>span:first-child,#pl>.r>span:first-child{position:absolute;left:0;top:0;width:140px;line-height:40px;font:800 14px/40px 'Barlow Semi Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+#cfg .r>:not(:first-child),#pl>.r>:not(:first-child){min-height:40px}
+#cfg .r button,#pl>.r button{min-width:42px}
+#pl>p.mu{padding-left:150px}
+.tg{min-height:40px;gap:8px}
+input[type=checkbox]{min-height:0!important;width:20px;height:20px;accent-color:var(--ac)}
+.fmt{display:inline-flex;align-items:center;padding:0 16px;background:var(--ik);color:var(--ok);font:800 15px 'Barlow Semi Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;transform:skewX(-10deg)}
+@media(max-width:600px){#cfg .r,#pl>.r,#pl>p.mu{padding-left:0}#cfg .r>span:first-child,#pl>.r>span:first-child{position:static;width:100%;line-height:1.2;margin-bottom:-2px}header{padding:18px 18px 18px 20px}}
+
+/* botones e inputs */
+button{font:800 15px 'Barlow Semi Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--fg);background:var(--btnbg);border:2px solid var(--btnb);border-radius:0;padding:6px 16px;transform:skewX(-10deg);transition:transform .12s,box-shadow .12s}
+button:hover,body.light button:hover{transform:skewX(-10deg) translateY(-2px);border-color:var(--ac);color:var(--ac);box-shadow:3px 3px 0 var(--ac)}
+button.tbtn,button.tbtn:hover{transform:none;width:40px;height:40px;border-radius:0}
+.on,body.light .on{background:var(--ac);color:var(--ok)!important;border-color:var(--ac)!important;box-shadow:3px 3px 0 var(--ac2)}
+body.light .on{color:#fff!important}
+.hot,body.light .hot{background:var(--ac2);color:#14090f;border-color:var(--ac2);box-shadow:3px 3px 0 var(--ik)}
+input,select{background:var(--inp);border:2px solid var(--inpb);border-bottom-width:3px;border-radius:0;color:var(--fg);padding:7px 10px;font:inherit;min-height:38px}
+input:focus,select:focus,body.light input:focus,body.light select:focus{outline:0;border-color:var(--ac);box-shadow:3px 3px 0 var(--ac)}
+::placeholder{color:var(--ph);opacity:1}
+.mr input{min-height:34px;font-weight:800}.pc input[type=color]{min-height:0!important}
+
+/* tarjetas de jugador, tablas, cruces */
+.pg{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pc{--pk:var(--k)}body.light .pc{--pk:color-mix(in srgb,var(--k) 70%,#16301f)}
+.pc,body.light .pc{border:2px solid var(--pk);border-radius:0;background:color-mix(in srgb,var(--pk) 8%,var(--box));box-shadow:4px 4px 0 color-mix(in srgb,var(--pk) 55%,transparent)}
+table{font-variant-numeric:tabular-nums}
+th{font:800 13px 'Barlow Semi Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--line);padding-bottom:6px}
+th:nth-child(2){text-align:left}td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.tie h3,body.light .tie h3{font:400 22px Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.ts,body.light .ts{border:2px solid var(--ac);border-radius:0;color:var(--fg)}
+body.light .ts{border-color:#17301f;box-shadow:4px 4px 0 #17301f}
+
+/* portada de equipos sobre la cancha */
+.hi b{font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+body.light .hi b{color:#fff;text-shadow:0 2px 0 #0a3a1a99}
+body.light .hi small{color:#f4ffe6;font-weight:700;text-shadow:0 1px 3px #0a3a1acc}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pt" fill="none"><rect x="30" y="30" width="990" height="620"/><path d="M525 30v620"/><circle cx="525" cy="340" r="86"/><circle cx="525" cy="340" r="3" fill="currentColor"/><path d="M30 150h156v380H30zM30 253h52v174H30zM186 272a86 86 0 0 1 0 136"/><path d="M1020 150H864v380h156zM1020 253h-52v174h52zM864 272a86 86 0 0 0 0 136"/><circle cx="134" cy="340" r="3"/><circle cx="916" cy="340" r="3"/></g></defs></svg>
+<div class="pf" aria-hidden="true"><svg class="l" viewBox="0 0 1050 680" preserveAspectRatio="xMidYMid slice"><use href="#pt"/></svg><svg class="p" viewBox="0 0 680 1050" preserveAspectRatio="xMidYMid slice"><use href="#pt" transform="translate(680 0) rotate(90)"/></svg></div>
+<div class="w">
 <header><div><h1>MANUELAZO <i>CHAMPIONSHIP</i></h1></div>
 <div class="r"><button id="bp" class="hot" onclick="showPod()" style="display:none">🏆 Ver podio</button><button onclick="nuevo()">Nuevo torneo</button><button id="bt" class="tbtn" onclick="cycleTheme()" title="Tema: Auto"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="halfSun"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="halfMoon"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#halfSun)" fill="#ffd23f" stroke="#ffd23f" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke-linecap="round"/></g><g clip-path="url(#halfMoon)"><path d="M15.5 4.2A7.8 7.8 0 1 0 19.8 16.5 6.4 6.4 0 0 1 15.5 4.2z" fill="#a8e6ff"/></g></svg></button></div></header>
 <div id="hero"></div>
@@ -259,7 +332,7 @@ const nm=i=>S.pl[i].name.trim()||'Jugador '+(i+1),ab=i=>(S.pl[i].abbr.trim()||au
 const SHP=["M50 5 90 20v32c0 22-16 36-40 44C26 88 10 74 10 52V20z","M14 10h72v46c0 20-16 32-36 38C30 88 14 76 14 56z","M50 7a43 43 0 1 0 .1 0z","M50 5 90 27v46L50 95 10 73V27z","M50 4 94 50 50 96 6 50z"],SHN=['Escudo','Blasón','Redondo','Hexágono','Rombo'],PTN=['Liso','Rayas','Franja','Diagonal'];
 const PT=["","M18 0h12v100H18zM44 0h12v100H44zM70 0h12v100H70z","M0 62h100v16H0z","M0 100V62L62 0h38v34L34 100z"];
 const gp=i=>{const p=S.pl[i];return{sh:p.sh|0,pt:p.pt|0,c1:p.c1||COL[i],c2:p.c2||COL[(i+4)%8]}};
-const crest=(i,s=56)=>{const{sh,pt,c1,c2}=gp(i),a=esc(ab(i)),d=SHP[sh];return`<svg class="crest" width="${s}" height="${s}" viewBox="0 0 100 100"><defs><clipPath id="cp${i}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="var(--crestbg)"/><g clip-path="url(#cp${i})"><path d="${d}" fill="${c2}" fill-opacity=".28"/>${pt?`<path d="${PT[pt]}" fill="${c2}" fill-opacity=".85"/>`:''}</g><path d="${d}" fill="none" stroke="${c1}" stroke-width="5" style="filter:drop-shadow(0 0 5px ${c1})"/><path d="${d}" transform="translate(7.5 7.5) scale(.85)" fill="none" stroke="${c1}" stroke-opacity=".4" stroke-width="2"/><text x="50" y="${sh==4?58:62}" text-anchor="middle" font-family="Bungee" font-size="${a.length>3?20:27}" fill="${c1}" stroke="var(--crestbg)" stroke-width="3" paint-order="stroke" style="filter:drop-shadow(0 0 3px ${c1})">${a}</text></svg>`};
+const crest=(i,s=56)=>{const{sh,pt,c1,c2}=gp(i),a=esc(ab(i)),d=SHP[sh];return`<svg class="crest" width="${s}" height="${s}" viewBox="0 0 100 100"><defs><clipPath id="cp${i}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="var(--crestbg)"/><g clip-path="url(#cp${i})"><path d="${d}" fill="${c2}" fill-opacity=".28"/>${pt?`<path d="${PT[pt]}" fill="${c2}" fill-opacity=".85"/>`:''}</g><path d="${d}" fill="none" stroke="${c1}" stroke-width="5" style="filter:drop-shadow(0 0 5px ${c1})"/><path d="${d}" transform="translate(7.5 7.5) scale(.85)" fill="none" stroke="${c1}" stroke-opacity=".4" stroke-width="2"/><text x="50" y="${sh==4?58:62}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="${a.length>3?26:34}" fill="${c1}" stroke="var(--crestbg)" stroke-width="3" paint-order="stroke" style="filter:drop-shadow(0 0 3px ${c1})">${a}</text></svg>`};
 const ed=i=>{const g=gp(i),B=(L,f,v)=>`<button class="${g[f]==v?'on':''}" onclick="sc(${i},'${f}',${v})">${L}</button>`;return`<div class="r">${SHN.map((n,k)=>B(n,'sh',k)).join('')}</div><div class="r">${PTN.map((n,k)=>B(n,'pt',k)).join('')}</div><div class="r"><label class="tg">Borde <input type="color" value="${g.c1}" oninput="sc(${i},'c1',this.value,1)"></label><label class="tg">Diseño <input type="color" value="${g.c2}" oninput="sc(${i},'c2',this.value,1)"></label><button onclick="sc(${i},'rs')">Restablecer</button></div>`};
 function sc(i,f,v,live){const p=S.pl[i];if(f=='rs'){delete p.sh;delete p.pt;delete p.c1;delete p.c2}else p[f]=v;save();$('cr'+i).innerHTML=crest(i,64);if(!live)$('ed'+i).innerHTML=ed(i);view()}
 // ---------- Formato del torneo ----------
@@ -314,7 +387,7 @@ $('cfg').innerHTML=`<div class="r"><span>Juego</span><select>${GAMES.map(g=>`<op
 <div class="r"><span>Jugadores</span>${[2,3,4,5,6,7,8].map(k=>`<button class="${S.n==k?'on':''}" onclick="chg(()=>S.n=${k})">${k}</button>`).join('')}</div>
 ${S.n==4?`<div class="r"><span>Formato</span>${[['ko','Semifinales'],['liga','Liguilla']].map(([v,t])=>`<button class="${S.mode==v?'on':''}" onclick="chg(()=>S.mode='${v}')">${t}</button>`).join('')}</div>`:''}
 <div class="r"><span>Reglas</span>${S.g.length?tg(S.g.length>1?'Grupos ida y vuelta':'Liguilla ida y vuelta',S.two,'two'):''}${hasK?tg('Eliminatorias ida y vuelta',S.kt,'kt'):''}${S.g.length==1?tg('Gran final entre los 2 mejores',S.fin,'fin'):''}</div>
-<div class="r"><span>Así se juega</span><b style="color:#19f0ff">${desc()}</b><button onclick="chg(()=>0,1)">🔀 Mezclar cruces y fechas</button></div>`;
+<div class="r"><span>Así se juega</span><b class="fmt">${desc()}</b><button onclick="chg(()=>0,1)">🔀 Mezclar cruces y fechas</button></div>`;
 $('pl').innerHTML=`<div class="r"><span>Sorteo de clubes</span><select onchange="S.lig=this.value;save();setup()"><option value="ALL">Todas las ligas</option>${Object.keys(CL).map(k=>`<option ${S.lig==k?'selected':''}>${k}</option>`).join('')}</select><button class="hot" onclick="rcAll()">🎲 Sortear todos</button></div>
 <div class="r"><span>Estrellas</span><button class="${S.stars.length?'':'on'}" onclick="ts(0)">Todas</button>${[5,4.5,4,3.5,3,2.5,2].map(s=>`<button class="${S.stars.includes(s)?'on':''}" onclick="ts(${s})">${sl(s)}</button>`).join('')}</div>
 <p class="mu" style="margin:0 0 12px"><small>${pool().length} clubes entran al sorteo. Estrellas aproximadas: solo los de 5★ están confirmados; el resto es estimado.</small></p>
