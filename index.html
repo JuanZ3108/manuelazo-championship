@@ -419,4 +419,105 @@ c.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w*(n%3?1:2.4)}
 // ---------- Copa y frases según desempeño ----------
 const tro=u=>`<svg viewBox="-10 0 140 192" aria-hidden="true"><defs><linearGradient id="tg${u}" x1="0" x2="1"><stop offset="0" stop-color="#8a5a00"/><stop offset=".3" stop-color="#ffd24a"/><stop offset=".5" stop-color="#fff2a8"/><stop offset=".72" stop-color="#e3a400"/><stop offset="1" stop-color="#7a4d00"/></linearGradient></defs><g fill="none" stroke="url(#tg${u})" stroke-width="5" stroke-linecap="round"><path d="M27 58C-8 48-6 112 42 118"/><path d="M93 58C128 48 126 112 78 118"/></g><g fill="url(#tg${u})" stroke="#7a4d00" stroke-width="1.2"><path d="M60 3c5 4 6 10 3 15h-6c-3-5-2-11 3-15z"/><path d="M36 42Q60 8 84 42z"/><path d="M28 50 32 38 42 46 48 34 55 44 60 30 65 44 72 34 78 46 88 38 92 50z"/><path d="M26 52H94C94 92 80 112 66 120H54C40 112 26 92 26 52z"/><path d="M54 120H66V136H54z"/><ellipse cx="60" cy="140" rx="15" ry="7"/><path d="M55 146H65V158H55z"/><path d="M36 158H84V168H36z"/></g><path d="M30 168H90V190H30z" fill="#15110b" stroke="#3a2f1c"/><path d="M40 62Q36 92 52 110" stroke="#fffbe0" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="none" stroke-width="3.6"><path d="M38 60C24 92 40 118 30 156" stroke="#1d4ed8"/><path d="M42 60C28 92 44 118 34 156" stroke="#fff"/><path d="M46 60C32 92 48 118 38 156" stroke="#dc2626"/><path d="M82 60C96 92 80 118 90 156" stroke="#dc2626"/><path d="M78 60C92 92 76 118 86 156" stroke="#fff"/><path d="M74 60C88 92 72 118 82 156" stroke="#1d4ed8"/></g></svg>`;
 function pst(i){const o={pj:0,g:0,e:0,p:0,gf:0,gc:0,cs:0,sc:0,mw:0,pw:0,pl:0,tn:0,tt:0,fm:-1,fp:0,sm:-1,sp:0},f=(h,a,x,y)=>{if(Math.abs(x-y)<2)o.tt++;o.tn++;const me=h==i;if(!me&&a!=i)return;const u=me?x:y,v=me?y:x;o.pj++;o.gf+=u;o.gc+=v;if(!v)o.cs++;if(u)o.sc++;if(u>v){o.g++;o.mw=Math.max(o.mw,u-v)}else if(u<v)o.p++;else o.e++},
-tie=t=>{const w=out(t);if(!w||w.w!=i&&w.l!=i)return;const[A,B]=agg(t);return{m:Math.abs(A-B),p:A==B,won:w.w==i
+tie=t=>{const w=out(t);if(!w||w.w!=i&&w.l!=i)return;const[A,B]=agg(t);return{m:Math.abs(A-B),p:A==B,won:w.w==i}};
+S.lg.forEach(m=>m.d&&f(m.h,m.a,m.x,m.y));
+S.ko.forEach(t=>{t.L.forEach(l=>l.d&&f(l.h,l.a,l.x,l.y));const w=out(t);if(w&&agg(t)[0]==agg(t)[1]){if(w.w==i)o.pw++;if(w.l==i)o.pl++}const x=tie(t);if(x){if(t.id=='F'){o.fm=x.m;o.fp=x.p?1:0}else if(t.id!='T3'&&!x.won){o.sm=x.m;o.sp=x.p?1:0}}});
+o.dg=o.gf-o.gc;o.tc=o.tn?o.tt/o.tn:0;return o}
+const CND={all:s=>s.pj>1&&s.g==s.pj,none:s=>s.pj>1&&s.p==s.pj,big:s=>s.dg>=5,neg:s=>s.dg<=-3,cs:s=>s.cs>=2&&s.cs*2>=s.pj,sc:s=>s.pj>2&&s.sc==s.pj,unb:s=>s.pj>1&&!s.p&&s.g<s.pj,dr:s=>s.e>1&&s.e*2>=s.pj,pen:s=>s.pw+s.pl>0,mw:s=>s.mw>=4,hi:s=>s.pj>0&&s.gf>=3*s.pj,lo:s=>s.pj>1&&s.gf<=s.pj,suf:s=>s.pj>1&&s.gc>=s.pj*2,f1:s=>s.fm==1,fp:s=>s.fp==1,aj:s=>s.tn>2&&s.tc>=.6,sm1:s=>s.sm==1,sp:s=>s.sp==1};
+const PX=[[["all","Pleno absoluto de victorias. Una aplanadora, de principio a fin. No dejó ni las migajas.","{pj} partidos, {pj} victorias sin pestañear"],["unb","Invicto en todo el campeonato. Intocable. Intentaron bajarlo y nadie pudo.","Cero derrotas en {pj} partidos"],["big","Mamita querida, esa diferencia de gol... No ganó el torneo, lo pasó por encima.","Diferencia de gol +{dg}"],["cs","Puso un candado en el arco. Pasar por ahí era prácticamente imposible.","Arco en cero en {cs} de {pj} partidos"],["sc","Gol en absolutamente todos los partidos. Siempre llegó, siempre avisó y siempre pegó.","Marcó en los {pj} partidos"],["hi","Una lluvia de goles de principio a fin.","{gf} goles a favor en {pj} partidos"],["mw","Todavía se comenta esa goleada histórica.","Mayor triunfo por {mw} goles"],["pen","Desde los doce pasos no le tiembla el pulso.","Definición desde los doce pasos"],["dr","Empató más de lo que cualquiera quisiera, pero cuando la pelota quemaba, apareció y ganó.","{e} empates en {pj} partidos"],["lo","Sin lujos, sin sobras, con lo justo y necesario.","{gf} goles anotados en {pj} partidos"],["suf","Le llegaron por todos lados, sufrió como loco, pero metió uno más que el rival. ¡Qué locura!","{gc} goles en contra en {pj} partidos"],["!f1","Una final decidida por un solo gol. Ese mínimo margen valió una copa eterna.","Final ganada por 1 gol"],["!f1","Por la mínima, con el corazón en la garganta. Así se forjan las verdaderas leyendas.","Definición por la mínima"],["!fp","Final a penales y los nervios no lo traicionaron. Campeón con suspenso hasta el último suspiro.","Campeón en definición por penales"],["!aj","Todo se decidió por detalles, y al final el detalle fue suyo.","Torneo con alta paridad de principio a fin"],["!aj","Un torneo parejísimo, todo decidido por un suspiro, y aun así se quedó con la gloria.","Torneo con alta paridad de principio a fin"]],
+[["pen","Cayó en los penales. Eso duele el doble que perder en los noventa, y lo sabe.","Eliminado/caído desde los doce pasos"],["big","Mamita querida, tremenda diferencia de gol y aun así se va sin copa. Qué cruel es el fútbol.","Diferencia de gol +{dg} sin título"],["cs","Aguantó el arco en cero todo el torneo... y justo en la final se le abrió la puerta.","{cs} vallas invictas en el torneo"],["sc","Marcó en todos los partidos. Solo le faltó uno más... lamentablemente, el más importante.","Gol en {pj} partidos"],["hi","Pegó fuerte todo el campeonato, se cansó de hacer goles, pero en la última no alcanzó.","{gf} goles a favor en {pj} partidos"],["mw","Venía de meter una goleada de escándalo, pero la final fue una historia completamente distinta.","Mayor triunfo por {mw} goles"],["unb","No había perdido con nadie... hasta que se topó con el único rival que no podía perder.","Cayó recién en el partido decisivo"],["dr","Tanto empate en el camino terminó pasando factura. La copa se escapó por centímetros.","{e} empates en {pj} partidos"],["neg","Llegó a la final con números en rojo, a pura garra y corazón. Nadie le quita lo bailado.","Diferencia de gol {dg}"],["lo","Con lo justo en ataque se metió en la final. Milagroso lo suyo, pero hasta ahí llegó.","{gf} goles anotados en {pj} partidos"],["!f1","Perdió la final por un solo gol. Ese golcito le va a dar vueltas en la cabeza toda la semana.","Final perdida por 1 gol"],["!f1","A un solo gol de la gloria eterna. Literalmente a un suspiro.","A 1 gol del campeonato"],["!fp","Cayó en los penales de la final. Estuvo a un solo disparo de levantar la copa.","Subcampeón en penales"],["!aj","Torneo parejísimo y se quedó en la orilla. Cerca... mamita querida, qué cerca estuvo.","Torneo apretado hasta el final"],["!aj","Todo se definía por detalles mínimos, y esta vez la moneda cayó del otro lado.","Definido por detalles mínimos"]],
+[["none","Cero victorias y aun así está en el podio. Que alguien me explique este fenómeno.","0 victorias en {pj} partidos"],["neg","Sufrió de principio a fin con los goles en contra, pero el podio no se lo quita nadie.","Diferencia de gol {dg}"],["cs","Cerró el arco cuando más importaba. La defensa le terminó regalando la medalla.","{cs} partidos con arco en cero"],["big","Números de campeón, diferencia de gol de escándalo... y se va con el bronce. Qué injusticia.","Diferencia de gol +{dg}"],["sc","Hizo goles en todos los partidos. Nunca se escondió, pero le faltó un paso más.","Gol en todos los partidos"],["dr","Empató medio torneo... el bronce llegó simplemente por mantenerse de pie.","{e} empates en {pj} partidos"],["pen","Los penales lo dejaron en el podio. Un bronce sufrido y con mucho suspenso.","Definición desde el punto penal"],["mw","Dejó una goleada memorable en el camino. Este bronce se ganó a puro golpe.","Triunfo máximo de +{mw} goles"],["hi","Ataque total de principio a fin. Si hubiera defendido la mitad de lo que atacó, sería campeón.","{gf} goles a favor en {pj} partidos"],["unb","Sin perder un solo partido y termina tercero. Mamita querida, qué cruel es este formato.","Invicto en {pj} partidos sin título"],["!sm1","Cayó en semifinales por un solo gol. A nada de meterse en la gran final.","Semifinal perdida por 1 gol"],["!sm1","A un gol de pelear por el oro. Este bronce sabe a poco, pero algo es algo.","A 1 gol de la final"],["!sp","Se quedó en los penales de semifinales. A un disparo de jugar la final.","Semifinal definida en penales"],["!aj","Torneo parejísimo: un gol más en el momento justo y la historia era otra.","Torneo parejo de principio a fin"],["!aj","Todo se definió por detalles, y al menos tuvo el carácter para pelear el bronce.","Definido por detalles"]]];
+function phrObj(k,i){const s=pst(i),sub=x=>String(x||'').replace(/\{(\w+)\}/g,(_,w)=>s[w]),m=PX[k].filter(([c])=>CND[c.replace('!','')](s)),h=m.filter(([c])=>c[0]=='!');if(m.length){const a=h.length?h:m,it=a[S.phr[k]%a.length];return{txt:sub(it[1]),note:it[2]?sub(it[2]):''}}const l=PH[k];return{txt:sub(l[S.phr[k]%l.length]),note:''}}
+const phr=(k,i)=>phrObj(k,i).txt;
+const phrHtml=(k,i)=>{const o=phrObj(k,i);return`“${esc(o.txt)}”${o.note?`<span class="stnote">“${esc(o.note)}”</span>`:''}`};
+function showPod(){const r=pod();if(!r)return;clr();const z=innerWidth<=520?.8:Math.max(.85,Math.min(1.3,innerHeight/800)),H=[210,155,112].map(h=>h*z|0),PC=['#ffd23f','#dfe6ee','#e0883a'],LB=['Campeón','Subcampeón','Tercer lugar'],MD=['🥇','🥈','🥉'],FR=['0 -110vh','110vw 0','-110vw 0'],DR=['0 40px','-4vw 0','4vw 0'],ord=r.length==2?[1,0]:[1,0,2],ov=$('ov'),at=(ms,f)=>{const id=setTimeout(f,ms);TM.push(id);return id};
+ov.style.setProperty('--z',z);$('pod').classList.remove('dim');
+$('pod').innerHTML=`<div style="text-align:center;margin-bottom:22px"><h2>PODIO</h2></div><div class="cols">${ord.map(k=>{const i=r[k];return`<div class="col${k?'':' g'} m${k}" data-k="${k}" style="--k:${PC[k]}">${k?'':`<div class="tr">${tro('c')}</div>`}<p class="ph">${phrHtml(k,i)}</p><div class="cw">${crest(i,(k?96:124)*z|0)}<span class="md">${MD[k]}</span></div><small class="lb">${LB[k]}</small><h3>${esc(nm(i))}</h3><small>${esc(clubFull(i))}</small><div class="bar" style="height:${H[k]}px;font-size:${H[k]*.82|0}px">${k+1}</div></div>`}).join('')}</div>`;
+ov.insertAdjacentHTML('beforeend',`<div class="lt"><i class="bm l"></i><i class="bm r"></i>${['l','r'].map(x=>`<div class="ls ${x}">${Array.from({length:14},(_,n)=>`<i style="--n:${n}"></i>`).join('')}</div>`).join('')}</div>`);
+ov.style.display='flex';
+const steps=[2,1,0].filter(k=>k<r.length).map(k=>{
+  const i=r[k],txt=phr(k,i),top=!k,en=top?1700:1500,hold=calcHold(txt,top);
+  return{k,i,txt,top,en,hold};
+});
+let curIdx=-1,stepGuard=0;
+function finishAllCards(){
+  _skipStep=null;
+  if(curAud){curAud.pause();curAud=null}
+  TM.forEach(clearTimeout);TM=[];
+  document.querySelectorAll('.sc').forEach(e=>e.remove());
+  document.querySelectorAll('.col').forEach(col=>col.classList.add('in'));
+  $('pod').classList.remove('dim');
+}
+function runStep(idx){
+  if(idx>=steps.length){finishAllCards();return}
+  curIdx=idx;
+  const gId=++stepGuard;
+  const{k,i,txt,top,en}=steps[idx];
+  let hold=steps[idx].hold,flyTimer=null,done=false;
+  const flyToPod=(fast)=>{
+    if(done||gId!==stepGuard)return;
+    done=true;
+    if(flyTimer){clearTimeout(flyTimer);flyTimer=null}
+    const c=document.querySelector(`.sc[data-k="${k}"]`),col=document.querySelector(`.col[data-k="${k}"]`);
+    if(col)col.classList.add('in');
+    $('pod').classList.remove('dim');
+    const goNext=()=>{
+      if(gId!==stepGuard)return;
+      if(idx+1<steps.length)runStep(idx+1);
+      else finishAllCards();
+    };
+    if(!c){goNext();return}
+    c.getAnimations().forEach(x=>x.cancel());
+    const a=c.getBoundingClientRect(),b=col?col.querySelector('.cw').getBoundingClientRect():a;
+    const dur=fast?320:800;
+    const anim=c.animate([{translate:DR[k],scale:1.04,opacity:1},{translate:`${b.left+b.width/2-a.left-a.width/2}px ${b.top+b.height/2-a.top-a.height/2}px`,scale:.2,opacity:0}],{duration:dur,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+    anim.onfinish=()=>{if(gId===stepGuard){c.remove();goNext()}};
+  };
+  const scheduleFly=delay=>{
+    if(flyTimer)clearTimeout(flyTimer);
+    flyTimer=at(delay,()=>flyToPod(false));
+  };
+  _skipStep=()=>{
+    if(gId!==stepGuard||done)return;
+    if(curAud){curAud.pause();curAud=null}
+    flyToPod(true);
+  };
+  const g=gp(i);
+  ov.insertAdjacentHTML('beforeend',`<div class="sc m${k}${top?' top':''}" data-k="${k}" style="--k:${PC[k]};--c1:${g.c1};--c2:${g.c2}"><div class="fp"><div class="ff">${top?`<div class="tr">${tro('s')}</div>`:''}<small class="lb">${LB[k]}</small><div class="cw">${crest(i,(top?190:160)*z|0)}<span class="md">${MD[k]}</span></div><h3>${esc(nm(i))}</h3><small>${esc(clubFull(i))}</small><p class="ph">${phrHtml(k,i)}</p></div><div class="fb"><span class="mdb">${MD[k]}</span><small class="lb">${LB[k]}</small></div></div></div>`);
+  const c=ov.lastElementChild;$('pod').classList.add('dim');
+  c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
+  c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
+  if(top)document.querySelector('.lt').classList.add('lit');
+  at(en,()=>{
+    if(gId!==stepGuard||done)return;
+    c.classList.add('rv');
+    c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});
+    playAud(
+      txt,
+      audMs=>{
+        if(gId!==stepGuard||done)return;
+        if(audMs>hold){
+          hold=audMs;
+          c.getAnimations().forEach(x=>x.cancel());
+          c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
+          c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
+          scheduleFly(hold);
+        }
+      },
+      ()=>{
+        if(gId!==stepGuard||done)return;
+        scheduleFly(500);
+      }
+    );
+    if(top){ov.insertAdjacentHTML('beforeend','<div class="fl"></div>');burst(ov)}
+  });
+  scheduleFly(hold);
+}
+at(500,()=>runStep(0));
+}
+$('ov').addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  if(typeof _skipStep==='function')_skipStep();
+});
+setup();view();
+</script></body></html>
