@@ -325,7 +325,28 @@ const AUDIOS={
   "tanto empate en el camino termino pasando factura la copa se escapo por centimetros":"audios/Tanto empate en el camino terminó pasando factura La copa se escapó por centímetros..mp3",
   "todo se definia por detalles minimos y esta vez la moneda cayo del otro lado":"audios/Todo se definia por detalles minimos y esta vez la moneda cayo del otro lado..mp3",
   "torneo parejisimo y se quedo en la orilla cerca mamita querida que cerca estuvo":"audios/Torneo parejísimo y se quedó en la orilla. Cerca... mamita querida, qué cerca estuvo..mp3",
-  "venia de meter una goleada de escandalo pero la final fue una historia completamente distinta":"audios/Venía de meter una goleada de escándalo, pero la final fue una historia completamente distinta..mp3"
+  "venia de meter una goleada de escandalo pero la final fue una historia completamente distinta":"audios/Venía de meter una goleada de escándalo, pero la final fue una historia completamente distinta..mp3",
+  "a un gol de pelear por el oro este bronce sabe a poco pero algo es algo":"audios/A un gol de pelear por el oro. Este bronce sabe a poco, pero algo es algo..mp3",
+  "a un paso del llanto y a otro de la gloria bienvenido al tercer escalon":"audios/A un paso del llanto y a otro de la gloria. Bienvenido al tercer escalón..mp3",
+  "ataque total de principio a fin si hubiera defendido la mitad de lo que ataco seria campeon":"audios/Ataque total de principio a fin. Si hubiera defendido la mitad de lo que atacó, sería campeón..mp3",
+  "cayo en semifinales por un solo gol a nada de meterse en la gran final":"audios/Cayó en semifinales por un solo gol. A nada de meterse en la gran final..mp3",
+  "cero victorias y aun asi esta en el podio que alguien me explique este fenomeno":"audios/Cero victorias y aun así está en el podio. Que alguien me explique este fenómeno..mp3",
+  "cerro el arco cuando mas importaba la defensa le termino regalando la medalla":"audios/Cerró el arco cuando más importaba. La defensa le terminó regalando la medalla..mp3",
+  "dejo una goleada memorables en el camino este bronce se gano a puro golpe":"audios/Dejó una goleada memorables en el camino. Este bronce se ganó a puro golpe..mp3",
+  "dejo una goleada memorable en el camino este bronce se gano a puro golpe":"audios/Dejó una goleada memorables en el camino. Este bronce se ganó a puro golpe..mp3",
+  "el bronce tambien brilla bueno un poquito menos pero brilla":"audios/El bronce también brilla... bueno, un poquito menos, pero brilla..mp3",
+  "empato medio torneo el bronce llego simplemente por mantenerse de pie":"audios/Empató medio torneo... el bronce llegó simplemente por mantenerse de pie..mp3",
+  "hizo goles en todos los partidos nunca se escondio pero le falto un paso mas":"audios/Hizo goles en todos los partidos. Nunca se escondió, pero le faltó un paso más..mp3",
+  "los penales lo dejaron en el podio un bronce sufrido y con mucho suspenso":"audios/Los penales lo dejaron en el podio. Un bronce sufrido y con mucho suspenso..mp3",
+  "medalla de bronce pero con mentalidad de quien vino a pelearlo todo":"audios/Medalla de bronce, pero con mentalidad de quien vino a pelearlo todo..mp3",
+  "no es el lugar central de la foto pero al menos salio sonriendo en la foto":"audios/No es el lugar central de la foto, pero al menos salió sonriendo en la foto..mp3",
+  "numeros de campeon diferencia de gol de escandalo y se va con el bronce que injusticia":"audios/Números de campeón, diferencia de gol de escándalo... y se va con el bronce. Qué injusticia..mp3",
+  "se quedo en los penales de semifinales a un disparo de jugar la final":"audios/Se quedó en los penales de semifinales. A un disparo de jugar la final..mp3",
+  "se subio al podio que en este torneo ya es decir bastante":"audios/Se subió al podio, que en este torneo ya es decir bastante..mp3",
+  "sufrio de principio a fin con los goles en contra pero el podio no se lo quita nadie":"audios/Sufrió de principio a fin con los goles en contra, pero el podio no se lo quita nadie..mp3",
+  "todo se definio por detalles y al menos tuvo el caracter para pelear el bronce":"audios/Todo se definió por detalles. Y al menos tuvo el carácter para pelear el bronce..mp3",
+  "torneo parejisimo un gol mas en el momento justo y la historia era otra":"audios/Torneo parejísimo un gol más en el momento justo y la historia era otra..mp3",
+  "sin perder un solo partido y termina tercero mamita querida que cruel es este formato":"audios/Sin perder un solo partido y termina tercero. Mamita querida, qué cruel es este formato.mp3"
 };
 const normAud=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();
 function playAud(txt,onDur){
@@ -375,7 +396,7 @@ const steps=[2,1,0].filter(k=>k<r.length).map(k=>{
   const i=r[k],txt=phr(k,i),top=!k,en=top?1700:1500,hold=calcHold(txt,top);
   return{k,i,txt,top,en,hold};
 });
-steps.forEach((st,idx)=>{
+steps.forEach((st)=>{
   const{k,i,txt,top,en}=st;
   let hold=st.hold,flyTimer=null;
   const scheduleFly=delay=>{
@@ -401,7 +422,6 @@ steps.forEach((st,idx)=>{
       c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});
       playAud(txt,audMs=>{
         if(audMs>hold){
-          const extra=audMs-hold;
           hold=audMs;
           c.getAnimations().forEach(x=>x.cancel());
           c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
