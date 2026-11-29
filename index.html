@@ -276,7 +276,7 @@ function hero(){const h=$('hero');if(!h)return;while(h.children.length>S.n)h.las
 for(let i=0;i<S.n;i++){let e=h.children[i];if(!e){e=document.createElement('div');e.className='hc';e.style.setProperty('--i',i);e.style.setProperty('--k',COL[i]);e.innerHTML='<div class="hi"></div>';h.append(e)}
 const t=`${crest(i,86)}<b>${esc(nm(i))}</b><small>${esc(clubTxt(i))}</small>`;if(e._h!==t){e._h=t;e.title=clubFull(i);e.firstChild.innerHTML=t}}}
 // ---------- Podio épico ----------
-let TM=[],curAud=null;
+let TM=[],curAud=null,_skipStep=null;
 const AUDIOS={
   "cuando se juega con esta jerarquia sobran las explicaciones que barbaridad":"audios/cuando se juega con esta jerarquia.mp3",
   "cuando se juega con esta jerarquia":"audios/cuando se juega con esta jerarquia.mp3",
@@ -349,7 +349,7 @@ const AUDIOS={
   "sin perder un solo partido y termina tercero mamita querida que cruel es este formato":"audios/Sin perder un solo partido y termina tercero. Mamita querida, qué cruel es este formato.mp3"
 };
 const normAud=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();
-function playAud(txt,onDur){
+function playAud(txt,onDur,onDone){
   if(curAud){curAud.pause();curAud=null}
   const key=normAud(txt),src=AUDIOS[key]||Object.entries(AUDIOS).find(([k])=>key.includes(k)||k.includes(key))?.[1];
   if(!src)return;
@@ -357,17 +357,23 @@ function playAud(txt,onDur){
   curAud=a;
   if(onDur){
     a.addEventListener('loadedmetadata',()=>{
-      if(isFinite(a.duration)&&a.duration>0)onDur(a.duration*1000+700);
+      if(isFinite(a.duration)&&a.duration>0)onDur(a.duration*1000+1200);
+    },{once:true});
+  }
+  if(onDone){
+    a.addEventListener('ended',()=>{
+      if(curAud===a)curAud=null;
+      onDone();
     },{once:true});
   }
   a.play().catch(()=>{});
 }
 function calcHold(txt,top){
   const len=String(txt||'').trim().length;
-  const base=top?5200:4200;
-  return Math.max(base,2200+len*75);
+  const base=top?5700:4700;
+  return Math.max(base,2700+len*75);
 }
-function clr(){if(curAud){curAud.pause();curAud=null}TM.forEach(clearTimeout);TM=[];document.querySelectorAll('.cf,.lt,.fl,.sc').forEach(e=>e.remove())}
+function clr(){_skipStep=null;if(curAud){curAud.pause();curAud=null}TM.forEach(clearTimeout);TM=[];document.querySelectorAll('.cf,.lt,.fl,.sc').forEach(e=>e.remove())}
 function cl(){clr();$('ov').style.display='none'}
 function burst(ov){const Y=['#fff3a0','#ffe66d','#ffd23f','#ffc300','#ffb800','#f4a300','#ffec99','#e6b422','#fff7c2'];
 for(let n=0;n<110;n++){const c=document.createElement('i'),w=6+Math.random()*7;c.className='cf';
@@ -391,36 +397,67 @@ ov.style.setProperty('--z',z);$('pod').classList.remove('dim');
 $('pod').innerHTML=`<div style="text-align:center;margin-bottom:22px"><h2>PODIO</h2></div><div class="cols">${ord.map(k=>{const i=r[k];return`<div class="col${k?'':' g'} m${k}" data-k="${k}" style="--k:${PC[k]}">${k?'':`<div class="tr">${tro('c')}</div>`}<p class="ph">${phrHtml(k,i)}</p><div class="cw">${crest(i,(k?96:124)*z|0)}<span class="md">${MD[k]}</span></div><small class="lb">${LB[k]}</small><h3>${esc(nm(i))}</h3><small>${esc(clubFull(i))}</small><div class="bar" style="height:${H[k]}px;font-size:${H[k]*.82|0}px">${k+1}</div></div>`}).join('')}</div>`;
 ov.insertAdjacentHTML('beforeend',`<div class="lt"><i class="bm l"></i><i class="bm r"></i>${['l','r'].map(x=>`<div class="ls ${x}">${Array.from({length:14},(_,n)=>`<i style="--n:${n}"></i>`).join('')}</div>`).join('')}</div>`);
 ov.style.display='flex';
-let t=500;
 const steps=[2,1,0].filter(k=>k<r.length).map(k=>{
   const i=r[k],txt=phr(k,i),top=!k,en=top?1700:1500,hold=calcHold(txt,top);
   return{k,i,txt,top,en,hold};
 });
-steps.forEach((st)=>{
-  const{k,i,txt,top,en}=st;
-  let hold=st.hold,flyTimer=null;
+let curIdx=-1,stepGuard=0;
+function finishAllCards(){
+  _skipStep=null;
+  if(curAud){curAud.pause();curAud=null}
+  TM.forEach(clearTimeout);TM=[];
+  document.querySelectorAll('.sc').forEach(e=>e.remove());
+  document.querySelectorAll('.col').forEach(col=>col.classList.add('in'));
+  $('pod').classList.remove('dim');
+}
+function runStep(idx){
+  if(idx>=steps.length){finishAllCards();return}
+  curIdx=idx;
+  const gId=++stepGuard;
+  const{k,i,txt,top,en}=steps[idx];
+  let hold=stHold=steps[idx].hold,flyTimer=null,done=false;
+  const flyToPod=(fast)=>{
+    if(done||gId!==stepGuard)return;
+    done=true;
+    if(flyTimer){clearTimeout(flyTimer);flyTimer=null}
+    const c=document.querySelector(`.sc[data-k="${k}"]`),col=document.querySelector(`.col[data-k="${k}"]`);
+    if(col)col.classList.add('in');
+    $('pod').classList.remove('dim');
+    const goNext=()=>{
+      if(gId!==stepGuard)return;
+      if(idx+1<steps.length)runStep(idx+1);
+      else finishAllCards();
+    };
+    if(!c){goNext();return}
+    c.getAnimations().forEach(x=>x.cancel());
+    const a=c.getBoundingClientRect(),b=col?col.querySelector('.cw').getBoundingClientRect():a;
+    const dur=fast?320:800;
+    const anim=c.animate([{translate:DR[k],scale:1.04,opacity:1},{translate:`${b.left+b.width/2-a.left-a.width/2}px ${b.top+b.height/2-a.top-a.height/2}px`,scale:.2,opacity:0}],{duration:dur,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+    anim.onfinish=()=>{if(gId===stepGuard){c.remove();goNext()}};
+  };
   const scheduleFly=delay=>{
     if(flyTimer)clearTimeout(flyTimer);
-    flyTimer=at(delay,()=>{
-      const c=document.querySelector(`.sc[data-k="${k}"]`),col=document.querySelector(`.col[data-k="${k}"]`);
-      if(!c||!col)return;
-      col.classList.add('in');$('pod').classList.remove('dim');
-      c.getAnimations().forEach(x=>x.cancel());
-      const a=c.getBoundingClientRect(),b=col.querySelector('.cw').getBoundingClientRect();
-      c.animate([{translate:DR[k],scale:1.04,opacity:1},{translate:`${b.left+b.width/2-a.left-a.width/2}px ${b.top+b.height/2-a.top-a.height/2}px`,scale:.2,opacity:0}],{duration:800,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).onfinish=()=>c.remove();
-    });
+    flyTimer=at(delay,()=>flyToPod(false));
   };
-  at(t,()=>{
-    const g=gp(i);
-    ov.insertAdjacentHTML('beforeend',`<div class="sc m${k}${top?' top':''}" data-k="${k}" style="--k:${PC[k]};--c1:${g.c1};--c2:${g.c2}"><div class="fp"><div class="ff">${top?`<div class="tr">${tro('s')}</div>`:''}<small class="lb">${LB[k]}</small><div class="cw">${crest(i,(top?190:160)*z|0)}<span class="md">${MD[k]}</span></div><h3>${esc(nm(i))}</h3><small>${esc(clubFull(i))}</small><p class="ph">${phrHtml(k,i)}</p></div><div class="fb"><span class="mdb">${MD[k]}</span><small class="lb">${LB[k]}</small></div></div></div>`);
-    const c=ov.lastElementChild;$('pod').classList.add('dim');
-    c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
-    c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
-    if(top)document.querySelector('.lt').classList.add('lit');
-    at(en,()=>{
-      c.classList.add('rv');
-      c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});
-      playAud(txt,audMs=>{
+  _skipStep=()=>{
+    if(gId!==stepGuard||done)return;
+    if(curAud){curAud.pause();curAud=null}
+    flyToPod(true);
+  };
+  const g=gp(i);
+  ov.insertAdjacentHTML('beforeend',`<div class="sc m${k}${top?' top':''}" data-k="${k}" style="--k:${PC[k]};--c1:${g.c1};--c2:${g.c2}"><div class="fp"><div class="ff">${top?`<div class="tr">${tro('s')}</div>`:''}<small class="lb">${LB[k]}</small><div class="cw">${crest(i,(top?190:160)*z|0)}<span class="md">${MD[k]}</span></div><h3>${esc(nm(i))}</h3><small>${esc(clubFull(i))}</small><p class="ph">${phrHtml(k,i)}</p></div><div class="fb"><span class="mdb">${MD[k]}</span><small class="lb">${LB[k]}</small></div></div></div>`);
+  const c=ov.lastElementChild;$('pod').classList.add('dim');
+  c.animate([{translate:FR[k],easing:'cubic-bezier(.15,.7,.25,1)'},{translate:'0 0',offset:en/(en+hold)},{translate:DR[k]}],{duration:en+hold,fill:'both'});
+  c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
+  if(top)document.querySelector('.lt').classList.add('lit');
+  at(en,()=>{
+    if(gId!==stepGuard||done)return;
+    c.classList.add('rv');
+    c.firstElementChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:1100,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'both'});
+    playAud(
+      txt,
+      audMs=>{
+        if(gId!==stepGuard||done)return;
         if(audMs>hold){
           hold=audMs;
           c.getAnimations().forEach(x=>x.cancel());
@@ -428,12 +465,21 @@ steps.forEach((st)=>{
           c.animate([{scale:1},{scale:1.04}],{duration:en+hold,fill:'both'});
           scheduleFly(hold);
         }
-      });
-      if(top){ov.insertAdjacentHTML('beforeend','<div class="fl"></div>');burst(ov)}
-    });
-    scheduleFly(hold);
+      },
+      ()=>{
+        if(gId!==stepGuard||done)return;
+        scheduleFly(500);
+      }
+    );
+    if(top){ov.insertAdjacentHTML('beforeend','<div class="fl"></div>');burst(ov)}
   });
-  t+=en+hold+900;
-});}
+  scheduleFly(hold);
+}
+at(500,()=>runStep(0));
+}
+$('ov').addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  if(typeof _skipStep==='function')_skipStep();
+});
 setup();view();
 </script></body></html>
